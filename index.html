@@ -6,227 +6,247 @@
 <title>新电脑挑选</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-/* VOICE work tool in plain Chinese: one person picking the parts for a top-end new PC
-   IDEA the inside of the new case seen from the side, every part labelled with what it costs
-   PICTURE live case diagram (CPU and cooler, four RAM slots, GPU, four M.2 slots, PSU) beside the total and four gauges against the old PC
-   COLOUR aluminium ground #e9eaec, near-black ink, dark case #17191c, orange #ff4f00 for the picked option; night ground #141517
-   TYPE Geist for figures and product names, Noto Sans SC for Chinese
-   LAYOUT laptop: title and recommendation, case left and totals right, presets, then one row per part with the best few options. phone: stacked, slim sticky total bar */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#eceef0);--sub:light-dark(#555a61,#a0a5ad);--line:light-dark(#c6c9ce,#2e3136);--card:light-dark(#f7f7f8,#1c1e21);--card2:light-dark(#ffffff,#23262a);--or:#ff4f00;--ortx:light-dark(#b83700,#ff7d40);--ok:light-dark(#0f6e3a,#5cc98a);--lo:light-dark(#8a5300,#f0b45a);--bad:light-dark(#b3261e,#ff8b7e);--case:#17191c;--part:#262a2e;--pline:#40454c;--ptx:#e8eaed;--pdim:#9ba1a9}
+/* 左边：配置单，一直在屏幕上，一行一样零件，价格含 13% 税，最下面是税后合计
+   右边：方案 + 每样零件的选项，标的是税前价；点一下左边那行就变
+   手机：配置单收成底下一条，点开看全部
+   颜色：铝灰底、近黑字、橙色 #ff4f00 只给选中的和刚变的；夜间底 #141517 */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#111214,#eceef0);--sub:light-dark(#555a61,#a0a5ad);--line:light-dark(#c6c9ce,#33373d);--hair:light-dark(#e2e4e7,#2e3136);--card:light-dark(#f7f7f8,#1c1e21);--card2:light-dark(#ffffff,#23262a);--or:#ff4f00;--ortx:light-dark(#b83700,#ff7d40);--tint:light-dark(#ffe6da,#4a2a1a);--here:light-dark(#f1f2f4,#2b2f34);--ok:light-dark(#0f6e3a,#5cc98a);--lo:light-dark(#8a5300,#f0b45a);--bad:light-dark(#b3261e,#ff8b7e);--foot:light-dark(#17191c,#0c0d0e);--dark:#17191c}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{padding-bottom:8px}
-h1{font-size:clamp(32px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margin:0 0 12px;font-weight:700}
-.lead{font-size:17px;max-width:66ch;margin:0}
-.lead b{color:var(--ortx)}
-.meta{color:var(--sub);font-size:14px;margin:10px 0 0;max-width:84ch}
-.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:stretch}
-.pic{display:flex;flex-direction:column}
-.case{flex:1;background:var(--case);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"cpu ram" "gpu gpu" "ssd psu";gap:10px;box-shadow:inset 0 0 0 1px #2c3036}
-.pt{background:var(--part);border:1px solid var(--pline);border-radius:10px;padding:10px 12px;color:var(--ptx)}
-.pt .k{font-size:13px;color:var(--pdim);display:flex;justify-content:space-between;gap:8px}
-.pt .pp{font:600 13px Geist,sans-serif;color:#ffb48f;white-space:nowrap}
-.pt .v{font-weight:600;font-size:15px;line-height:1.3}
-.pt .x{font-size:13px;color:var(--pdim);line-height:1.35}
-.fan{flex:none;width:64px;height:64px;border-radius:50%;border:3px solid #3e434a;background:radial-gradient(circle,#5a6068 0 17%,transparent 18%),repeating-conic-gradient(#3b4047 0 13deg,#2b2f34 13deg 30deg)}
-.fan.sm{width:42px;height:42px;border-width:2px}
-.cpu{grid-area:cpu;display:flex;gap:12px;align-items:center}
-.cpu>div:last-child,.gpu>div:last-child,.psu>div:last-child{flex:1}
-.ram{grid-area:ram}
-.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
-.slot{height:108px;border-radius:4px;border:1.5px dashed #50565e;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:13px;color:var(--pdim);transition:background .3s}
-.slot.on{border:0;background:linear-gradient(#ff7a3c,#ff4f00);color:#fff;font-weight:700}
-.slab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;text-align:center;font-size:13px;color:var(--pdim);margin-top:3px}
-.gpu{grid-area:gpu;display:flex;gap:14px;align-items:center}
-.fans{display:flex;gap:6px;flex:none}
-.fans i{display:block;width:46px;height:46px;border-radius:50%;border:2px solid #3e434a;background:radial-gradient(circle,#5a6068 0 17%,transparent 18%),repeating-conic-gradient(#3b4047 0 13deg,#2b2f34 13deg 30deg)}
-.ssd{grid-area:ssd}
-.m2{display:grid;gap:5px;margin-top:6px}
-.m2 i{display:block;height:21px;border-radius:4px;border:1.5px dashed #50565e;font-style:normal;font-size:13px;line-height:18px;padding-left:8px;color:var(--pdim);white-space:nowrap;overflow:hidden}
-.m2 i.on{border:0;background:var(--or);color:#fff;font-weight:600;line-height:21px}
-.psu{grid-area:psu;display:flex;gap:10px;align-items:center}
-.cap{font-size:14px;color:var(--sub);margin:8px 2px 0}
-.res{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.k2{font-size:14px;color:var(--sub)}
-.tot{font:700 clamp(40px,5vw,56px)/1.05 Geist,sans-serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tax{color:var(--sub);margin-top:4px;font-size:15px}
-.mt{margin-top:14px}
-.mt .l{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}
-.mt .l b{font-size:15px;white-space:nowrap}
-.mt .l span{color:var(--sub)}
-.bar{position:relative;height:10px;border-radius:5px;background:var(--line);margin-top:6px}
-.bar .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--or);transition:width .35s}
-.bar .c{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
-.mt .s{font-size:13px;color:var(--sub);margin-top:3px}
-.warn{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
-.warn li{font-size:14px;line-height:1.5;padding-left:16px;position:relative}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.page{display:grid;grid-template-columns:clamp(370px,31vw,470px) minmax(0,1fr);gap:clamp(20px,2.4vw,40px);max-width:1680px;margin:0 auto;padding:16px max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px))}
+
+/* 左边：配置单 */
+.sheet{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;overflow:hidden;background:var(--card2);border:1px solid var(--line);border-radius:16px}
+.body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:14px 18px 0}
+.hd h2{margin:0;font-size:20px;line-height:1.3}
+.who{font-size:14px;color:var(--sub)}
+.back{margin-left:auto;background:none;border:0;padding:2px 0;font-size:14px;color:var(--ortx);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sum{margin:2px 18px 0;font-size:14px;color:var(--sub)}
+.colh{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:13px;color:var(--sub)}
+.r{display:grid;grid-template-columns:3.1em minmax(0,1fr) auto;gap:0 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--hair);padding:clamp(4px,.78vh,10px) 18px;font-size:15px;line-height:1.4;cursor:pointer;position:relative}
+.r:hover{background:var(--here)}
+.r:focus-visible{outline-offset:-2px}
+.r.cur{background:var(--here)}
+.r.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--or)}
+.r .k{font-size:14px;color:var(--sub);white-space:nowrap}
+.r .v{font-weight:600;overflow-wrap:anywhere}
+.r .m{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.r .m.q,.r.no .v{font-weight:400;color:var(--sub)}
+.r .m.q{font-size:14px}
+.r em{display:block;font-style:normal;font-weight:400;font-size:13px;line-height:1.4;color:var(--bad)}
+.r.in .v{font-weight:400}
+.r.chg{animation:chg 1.6s ease-out}
+@keyframes chg{0%,35%{background:var(--tint)}100%{background:transparent}}
+.foot{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;background:var(--foot);color:#fff;padding:12px 18px 14px}
+.ln{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#c3c7cd}
+.ln b{font-weight:500;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.big span{font-weight:600}
+.big b{font:700 clamp(30px,2.7vw,38px)/1.2 Geist,"Noto Sans SC",sans-serif;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big b.chg{animation:pop 1.2s ease-out}
+@keyframes pop{0%,30%{color:#ff9a6b}100%{color:#fff}}
+.dif{font-size:14px;color:#c3c7cd;font-variant-numeric:tabular-nums}
+.dif .up{color:#ffb48f}.dif .dn{color:#8fe0b0}
+.dif .m0{display:none}
+.cp,.tg{border:0;cursor:pointer;font-weight:700;font-size:15px;background:var(--or);color:var(--dark);padding:8px 18px;border-radius:999px;min-height:42px;white-space:nowrap}
+.cp:hover,.tg:hover{background:#ff6a26}
+.cp:focus-visible,.tg:focus-visible{outline-color:#fff}
+.tg{display:none}
+
+/* 右边：挑零件 */
+.pick{container-type:inline-size;padding-top:6px}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;font-weight:700}
+.lead{margin:0;font-size:17px;max-width:64ch}
+.lead .nar{display:none}
+.meta{margin:4px 0 0;font-size:14px;color:var(--sub);max-width:84ch}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin:28px 0 0}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;margin:0}
+.sub{margin:4px 0 0;font-size:14px;color:var(--sub);max-width:88ch}
+.pre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.pc{text-align:left;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px 12px;display:flex;flex-direction:column;gap:1px}
+.pc:hover,.op:hover{border-color:var(--sub)}
+.pc.on,.op.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or);background:var(--card2)}
+.pc .nm{display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;font-weight:700;line-height:1.35}
+.pc .nm i{font-style:normal;color:var(--ortx);margin-right:5px}
+.pc .pr{font:700 19px/1.35 Geist,"Noto Sans SC",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pr small,.p small{font:400 13px Geist,"Noto Sans SC",sans-serif;color:var(--sub);letter-spacing:0}
+.pr small{margin-left:5px}
+.pc .ds{font-size:13px;color:var(--sub);line-height:1.45;margin-top:3px}
+.pill{display:inline-block;font:700 13px/1.5 Geist,"Noto Sans SC",sans-serif;color:var(--dark);background:var(--or);border-radius:999px;padding:0 8px;letter-spacing:0;white-space:nowrap}
+.pill.top{background:var(--ink);color:var(--bg)}
+.pill.y{background:#8a6510;color:#fff}
+.mode{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+.mode button{font-weight:600;font-size:15px;background:none;border:0;cursor:pointer;padding:6px 16px;border-radius:999px;min-height:38px}
+.mode button.on{background:var(--ink);color:var(--bg)}
+.sec{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);scroll-margin-top:0}
+.sec h3{margin:0;font-size:20px;line-height:1.3}
+.sec .sub{margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,236px),1fr));gap:10px;margin-top:12px}
+.op{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.op.dis{opacity:.6;cursor:not-allowed}
+.op.dis:hover{border-color:var(--line)}
+.op .t{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.op .n{font-weight:700;line-height:1.35}
+.ck{flex:none;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center}
+.on .ck{border-color:var(--or);background:var(--or)}
+.on .ck::after{content:"";width:9px;height:5px;margin-top:-2px;border:solid var(--dark);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.op .p{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 6px;font:700 20px/1.35 Geist,"Noto Sans SC",sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.op .p.tx{font-size:16px;line-height:1.7;font-weight:600}
+.op .d{font-size:14px;color:var(--sub);line-height:1.4}
+.op .s{font-size:13px;color:var(--ok);line-height:1.45}
+.op .s.lo{color:var(--lo)}
+.op .s.no{color:var(--bad)}
+.op .alt{font-size:13px;color:var(--sub);line-height:1.45}
+.op .alt a{color:var(--sub)}
+.op .e{font-size:14px;margin-top:4px;line-height:1.45}
+.op .lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:auto;padding-top:6px}
+.op a{font-size:13px;color:var(--ortx)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qb{font:700 18px/1 Geist,sans-serif;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}
+.qb:hover:not(:disabled){border-color:var(--or)}
+.qb:disabled{opacity:.35;cursor:not-allowed}
+.qn{min-width:2ch;text-align:center;font:700 18px Geist,sans-serif}
+.qt{font-size:13px;color:var(--sub)}
+.warn{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.warn li{font-size:14px;line-height:1.5;padding-left:16px;position:relative;max-width:88ch}
 .warn li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--or)}
 .warn li.bad{color:var(--bad)}
 .warn li.bad::before{background:var(--bad)}
-h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
-.sub{color:var(--sub);margin:0 0 16px;max-width:84ch}
-.pre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.pc{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.pc:hover{border-color:var(--sub)}
-.pc:focus-visible,.op:focus-visible,.mode button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.pc.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or);background:var(--card2)}
-.pc .nm{font-weight:700;font-size:17px}
-.pc .nm i{font-style:normal;color:var(--ortx);margin-right:6px}
-.pc .pr{font:700 24px/1.2 Geist,sans-serif;white-space:nowrap;margin-top:4px}
-.pc .tx{font-size:13px;color:var(--sub)}
-.pc .ds{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.45}
-.pill{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--or);border-radius:999px;padding:0 8px;margin-left:6px;line-height:1.5;vertical-align:1px}
-.pill.top{background:var(--ink);color:var(--bg)}
-.pill.y{background:#8a6510;color:#fff}
-.mode{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:4px 0 8px}
-.mode button{font:inherit;font-weight:600;font-size:15px;color:inherit;background:none;border:0;cursor:pointer;padding:8px 16px;border-radius:999px;min-height:40px}
-.mode button.on{background:var(--ink);color:var(--bg)}
-.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:18px;padding-block:16px;border-top:1px solid var(--line)}
-.row h3{margin:0;font-size:18px;line-height:1.3}
-.row .cur{font-size:14px;color:var(--sub);margin-top:2px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5em,1fr));gap:10px}
-.op{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
-.op:hover{border-color:var(--sub)}
-.op.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or);background:var(--card2)}
-.op.dis{opacity:.55;cursor:not-allowed}
-.op.dis:hover{border-color:var(--line)}
-.op .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.op .n{font-weight:700;line-height:1.35}
-.op .p,.pt .pp{flex:none}.op .p{font:600 16px Geist,sans-serif;white-space:nowrap}
-.op .d{font-size:14px;color:var(--sub);line-height:1.4}
-.op .s{font-size:13px;color:var(--ok)}
-.op .s.lo{color:var(--lo)}
-.op .s.no{color:var(--bad)}
-.op .e{font-size:14px;margin-top:4px;line-height:1.45}
-.op .lk{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px}
-.op a{font-size:13px;color:var(--ortx)}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
 .notes h3{font-size:18px;margin:0 0 6px}
 .notes ul{margin:0;padding-left:1.1em}
 .notes li{margin-bottom:8px;max-width:62ch}
+.notes .src{grid-column:1/-1}
 .src{font-size:14px;color:var(--sub)}
+.src li{max-width:100ch}
 .src a{color:var(--sub)}
-.dock{position:sticky;bottom:0;z-index:5;background:var(--ink);color:var(--bg);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.dock .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.dock .sum{font-size:15px}
-.dock .sum b{font:700 21px Geist,sans-serif;margin:0 6px;white-space:nowrap}
-.dock .sum span{opacity:.75;white-space:nowrap}
-.cp{font:inherit;font-weight:700;border:0;cursor:pointer;background:var(--or);color:#fff;padding:10px 18px;border-radius:999px;min-height:44px}
-.cp:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
-.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qb{font:700 18px/1 Geist,sans-serif;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}.qb:hover:not(:disabled){border-color:var(--or)}.qb:disabled{opacity:.35;cursor:not-allowed}.qb:focus-visible{outline:2px solid var(--or);outline-offset:2px}.qn{min-width:2ch;text-align:center;font:700 18px Geist,sans-serif}.qt{font-size:13px;color:var(--sub)}.op .p small{font:500 12px Geist,"Noto Sans SC",sans-serif;color:var(--sub)}
-.op .alt{font-size:13px;color:var(--sub)}.op .alt a{color:var(--sub)}
-@media(max-width:1160px){.pre{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:860px){.pre{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:8px}.notes{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.pre{grid-template-columns:minmax(0,1fr)}.fan{width:44px;height:44px}.fans i{width:36px;height:36px}.fans i:nth-child(3){display:none}.case{padding:10px;gap:8px}.slot{height:92px}}
-@media(max-width:440px){.cpu .fan,.psu .fan{display:none}}
-@media(prefers-reduced-motion:reduce){.bar .f,.slot{transition:none}}
+@container (max-width:860px){.pre{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:680px){.notes{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:600px){.pre{grid-template-columns:minmax(0,1fr);gap:8px}.pc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline}.pc .ds{grid-column:1/-1}}
+
+/* 手机：配置单收在底下 */
+@media(max-width:900px){
+ .page{display:block;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(116px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+ .lead{font-size:16px}
+ .lead .wid{display:none}
+ .lead .nar{display:inline}
+ .sheet{position:fixed;inset:auto 0 0 0;z-index:20;max-height:88vh;max-height:88dvh;border-width:1px 0 0;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0003}
+ .body{display:none}
+ .open .body{display:block}
+ .r{padding-block:9px}
+ .foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));gap:0 14px}
+ .ln,.cp{display:none}
+ .open .ln{display:flex}
+ .tg{display:block;grid-column:2;grid-row:1/3}
+ .big{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px}
+ .big span{font-size:14px;white-space:nowrap}
+ .big b{font-size:24px}
+ .dif{grid-column:1;grid-row:2;font-size:13px}
+ .dif .m0{display:inline}
+ .open .tg,.open .big,.open .dif{grid-row:auto}
+ .open .big{grid-column:1/-1;justify-content:space-between}
+ .open .big b{font-size:30px}
+ .open .dif{grid-column:1/-1}
+ .open .dif .m0{display:none}
+ .open .cp{display:block;grid-column:1;margin-top:8px}
+ .open .tg{grid-column:2;margin-top:8px;background:#3a3f45;color:#fff}
+}
+@media(prefers-reduced-motion:reduce){.r.chg,.big b.chg{animation-duration:.01s}}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
+<div class="page">
+<aside class="sheet" id="sheet" aria-label="我的配置单">
+  <div class="body" id="body">
+    <div class="hd"><h2>我的配置单</h2><span class="who" id="who"></span><button type="button" class="back" id="back" hidden>换回我自己挑的</button></div>
+    <p class="sum" id="sum"></p>
+    <div class="colh"><span>点哪行就去换哪样</span><span>税后价</span></div>
+    <div id="rows"></div>
+  </div>
+  <div class="foot">
+    <div class="ln" id="perL" hidden><span>其中显示器、键盘、鼠标（税后）</span><b id="per"></b></div>
+    <div class="ln"><span>税前</span><b id="t0"></b></div>
+    <div class="ln"><span>13% 税</span><b id="t1"></b></div>
+    <div class="big"><span>税后合计</span><b id="tot"></b></div>
+    <div class="dif" id="dif" role="status"></div>
+    <button type="button" class="cp" id="cp">复制清单</button>
+    <button type="button" class="tg" id="tg" aria-expanded="false" aria-controls="body">看配置单</button>
+  </div>
+</aside>
+
+<main class="pick">
   <h1>ROG 全家桶新电脑</h1>
-  <p class="lead">主板、散热、电源、机箱、显卡全是 <b>ROG</b>。现在推荐 <b>C</b>：Ryzen 9 9950X3D、ROG Crosshair X870E Dark Hero、ROG Strix 水冷、ROG Strix 1200W 电源、ROG Hyperion 机箱、64GB 内存、ROG Astral RTX 5080，$9,560.90，含税约 $10,804。RTX 5090 这个月又涨了一大截，除掉可疑的，最便宜也要约 $11,969，是发售价 $2,899 的四倍，现在买不划算；一定要 5090 就看 B，用 ROG Astral 5090，约 $21,011。CPU 和硬盘 ROG 不做，挑的还是最好的。Windows 按你说的算 $5。</p>
-  <p class="lead" style="margin-top:10px">你发的那套 <b>ROG 20 周年全家桶</b>放在方案 <b>E</b>，按加拿大的标价约 $23,418，含税约 $26,462，显示器、键盘、鼠标都算在里面。主板（带水冷）、显卡、电源、机箱是四件套，现在卖完了，要打电话问补货；内存这边没正式卖，只有 eBay 上有；CPU、硬盘、显示器、键盘、鼠标都有货。</p>
-  <p class="meta">价格和库存是 2026 年 12 月 26 日晚上查的，Dell 整机是 12 月 25 日查的。每样零件都比了 Best Buy 加拿大和 Amazon.ca，算的是便宜的那家，另一家的价格写在卡片上；5090 的价来自比价网站 GPUPrix，整机在 Dell 官网。单位加元，税前；税按安省 13% 算。快慢都跟你现在这台比：Ryzen 7 9700X 8 核、32GB 内存、RTX 4070 SUPER、2TB 硬盘。</p>
-</div></header>
+  <p class="lead"><span class="wid">左边是你的配置单，价格都含 13% 税。右边挑零件，标的是税前价，点一下左边就跟着变。</span><span class="nar">这里挑零件，标的是税前价。最底下那条是你的配置单，价格含 13% 税，点开能看到每一样。</span></p>
+  <p class="meta">价格和库存是 2026 年 12 月 26 日晚上查的，Dell 整机是 12 月 25 日查的。单位加元，税按安省 13% 算。</p>
 
-<section class="band"><div class="wrap stage">
-  <div class="pic" aria-label="新机箱里的部件">
-    <div class="case">
-      <div class="pt cpu"><div class="fan"></div><div><div class="k"><span>CPU</span><b class="pp" id="cpuP"></b></div><div class="v" id="cpuN"></div><div class="x" id="cpuD"></div><div class="x" id="coolD"></div></div></div>
-      <div class="pt ram"><div class="k"><span id="ramK">内存</span><b class="pp" id="ramP"></b></div><div class="slots"><div class="slot" id="s0"></div><div class="slot" id="s1"></div><div class="slot" id="s2"></div><div class="slot" id="s3"></div></div><div class="slab"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div></div>
-      <div class="pt gpu"><div class="fans"><i></i><i></i><i></i></div><div><div class="k"><span>显卡</span><b class="pp" id="gpuP"></b></div><div class="v" id="gpuN"></div><div class="x" id="gpuD"></div></div></div>
-      <div class="pt ssd"><div class="k"><span>硬盘 · 4 个 M.2 位</span><b class="pp" id="ssdP"></b></div><div class="m2"><i id="m0"></i><i id="m1"></i><i id="m2"></i><i id="m3"></i></div></div>
-      <div class="pt psu"><div class="fan sm"></div><div><div class="k"><span>电源</span><b class="pp" id="psuP"></b></div><div class="v" id="psuN"></div></div></div>
-    </div>
-    <p class="cap" id="cap"></p>
-  </div>
-  <aside class="res" aria-live="polite">
-    <div class="k2">这样配要花</div>
-    <div class="tot" id="tot"></div>
-    <div class="tax" id="tax"></div>
-    <div id="meters"></div>
-    <ul class="warn" id="warn"></ul>
-  </aside>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>先挑一个方案</h2>
-  <p class="sub">点一下就套用，下面每一项还能再改。</p>
+  <div class="bar2"><h2>现成的方案</h2></div>
+  <p class="sub">点一下整套换上，再一样一样改也行。</p>
   <div class="pre" id="pre"></div>
-</div></section>
 
-<section class="band"><div class="wrap">
-  <h2>一项一项挑</h2>
-  <p class="sub">橙框是选中的。库存那行：绿字是正规店有货，橙字是只剩几个、要等货或者第三方卖家，红字是卖完了。</p>
-  <div class="mode" role="group" aria-label="怎么买"><button type="button" id="mDiy">自己配零件</button><button type="button" id="mPb">买整机</button></div>
+  <div class="bar2"><h2>一样一样挑</h2><div class="mode" role="group" aria-label="怎么买"><button type="button" id="mDiy">自己配零件</button><button type="button" id="mPb">买整机</button></div></div>
+  <p class="sub">库存那行：绿字是正规店有货，橙字是只剩几个、要等货或者第三方卖家，红字是卖完了。</p>
   <div id="cfg"></div>
-</div></section>
 
-<section class="band"><div class="wrap notes">
-  <div>
-    <h3>买之前要知道</h3>
-    <ul>
-      <li><b>ROG 20 周年四件套</b>：主板（带水冷）、显卡、电源、机箱一起卖。Canada Computers 标 $15,189.96，每人限一套，现在写着卖完了；Memory Express 原价 $15,129.96，是搜到的，页面没能打开核对。想要就先打电话问这两家补不补货。按这个价买得到的话很划算：单买一张 ROG Astral 5090 就要约 $14,720。</li>
-      <li>视频里那套 16 万人民币约 $34,352。这边按标价配齐，含税约 $26,462。</li>
-      <li>想要装好的：Newegg 加拿大上有一台 Stoneforged 用这套 20 周年四件装的<a href="https://www.newegg.ca/p/N82E16883320022" target="_blank" rel="noopener" style="color:var(--ortx)">整机</a>，9950X3D、64GB、2TB，搜到的标价是 $23,999.99 到 $24,999.99，页面没能打开核对。</li>
-      <li>价格一天一个样：从 12 月 1 日到 26 日，Dark Hero 主板从 $799.98 涨到 $949.99，9100 Pro 4TB 从 $1,904.99 降到 $1,529.99，一天后又涨回 $1,904.95。你挑好发给我，下单前我再查一遍。</li>
-      <li>RTX 5090 原价 $2,899，现在最便宜约 $11,969。比价网站 GPUPrix 上过去三个月的中位数是 $6,299，不急的话等一等。</li>
-      <li>亚马逊上 $9,299 到 $10,099 的 5090 别买，包括这里之前推荐过的 MSI Ventus：标题写着 MSI、ASUS，品牌和制造商填的却是 BIOISAE、Nopxam 这种没听过的名字，那张 MSI 的卖家还是新开的店，11 月 30 日有买家给 1 星，标题写着“Scammer”（骗子）。</li>
-      <li>零件到齐我一步步带你装，第一次大约半天。不想自己装，Canada Computers 门店能代装，大约 $100 到 $200，一般要在他家买零件，先打电话问。</li>
-      <li>显示器两台都插在新电脑的显卡上（现在那台 Acer 插在主板接口上）。</li>
-    </ul>
+  <div class="notes">
+    <div>
+      <h3>买之前要知道</h3>
+      <ul>
+        <li><b>ROG 20 周年四件套</b>：主板（带水冷）、显卡、电源、机箱一起卖。Canada Computers 标 $15,189.96，每人限一套，现在写着卖完了；Memory Express 原价 $15,129.96，是搜到的，页面没能打开核对。想要就先打电话问这两家补不补货。按这个价买得到的话很划算：单买一张 ROG Astral 5090 就要约 $14,720。</li>
+        <li>视频里那套 16 万人民币约 $34,352。这边按标价配齐，含税约 $26,462。</li>
+        <li>想要装好的：Newegg 加拿大上有一台 Stoneforged 用这套 20 周年四件装的<a href="https://www.newegg.ca/p/N82E16883320022" target="_blank" rel="noopener" style="color:var(--ortx)">整机</a>，9950X3D、64GB、2TB，搜到的标价是 $23,999.99 到 $24,999.99，页面没能打开核对。</li>
+        <li>价格一天一个样：从 12 月 1 日到 26 日，Dark Hero 主板从 $799.98 涨到 $949.99，9100 Pro 4TB 从 $1,904.99 降到 $1,529.99，一天后又涨回 $1,904.95。你挑好发给我，下单前我再查一遍。</li>
+        <li>RTX 5090 原价 $2,899，现在最便宜约 $11,969。比价网站 GPUPrix 上过去三个月的中位数是 $6,299，不急的话等一等。</li>
+        <li>亚马逊上 $9,299 到 $10,099 的 5090 别买，包括这里之前推荐过的 MSI Ventus：标题写着 MSI、ASUS，品牌和制造商填的却是 BIOISAE、Nopxam 这种没听过的名字，那张 MSI 的卖家还是新开的店，11 月 30 日有买家给 1 星，标题写着“Scammer”（骗子）。</li>
+        <li>主板到手先用 U 盘刷最新 BIOS 再装 CPU，这几块板都能不装 CPU 直接刷，我带你做。</li>
+        <li>零件到齐我一步步带你装，第一次大约半天。不想自己装，Canada Computers 门店能代装，大约 $100 到 $200，一般要在他家买零件，先打电话问。</li>
+        <li>显示器两台都插在新电脑的显卡上（现在那台 Acer 插在主板接口上）。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>为什么没放，要不要等</h3>
+      <ul>
+        <li>96GB 两条装的内存要 $3,362（Best Buy 平台上的第三方），128GB 两条装的 Best Buy 没搜到。四条一套的 128GB 要 $5,390，速度还要降。</li>
+        <li>Threadripper（24 核以上的工作站 CPU）：32 核的光 CPU 就要 $3,399，还要专门的主板和服务器内存，整套贵一倍多，打游戏反而不如 X3D。</li>
+        <li>Intel：下一代 Nova Lake 要明年才出，现在的 Core Ultra 9 打游戏不如 X3D。</li>
+        <li>AMD 下一代 Zen 6 最早明年 1 月发布，也有消息说要拖到年中；这次买的 X870E 主板到时能直接换 CPU。NVIDIA 下一代显卡有报道说要到 2028 年，这两年最好的就是 5090。</li>
+      </ul>
+    </div>
+    <div class="src">
+      <h3>数据从哪来</h3>
+      <ul>
+        <li>每样零件都比了 Best Buy 加拿大和 Amazon.ca，算的是便宜的那家，另一家的价格写在卡片上。上面这些价除了写明含税的，都是税前。</li>
+        <li>价格和库存（12 月 26 日，Dell 是 25 日）：<a href="https://www.bestbuy.ca/en-ca" target="_blank" rel="noopener">Best Buy 加拿大</a>、<a href="https://www.amazon.ca/" target="_blank" rel="noopener">Amazon.ca</a>、<a href="https://www.dell.com/en-ca/shop/desktop-computers/spd/alienwarearea51aat2265" target="_blank" rel="noopener">Dell 加拿大</a> 的商品页逐个查的。5090 在 Newegg 的价和 Memory Express 的价来自加拿大比价网站 <a href="https://www.gpuprix.com/gpus/geforce-rtx-5090" target="_blank" rel="noopener">GPUPrix</a>，5090 都标了约。</li>
+        <li>4K 帧数：<a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware 显卡天梯</a>（11 月 18 日更新），你现在的 4070 SUPER 约 49 帧。CPU：<a href="https://tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-vs-ryzen-9-9950x3d-cpu-faceoff" target="_blank" rel="noopener">9950X3D2 和 9950X3D 对比</a>。主板：<a href="https://www.tomshardware.com/pc-components/motherboards/asus-rog-crosshair-x870e-dark-hero-motherboard-review" target="_blank" rel="noopener">Dark Hero 评测</a>。</li>
+        <li>以后的新品：<a href="https://wccftech.com/amd-olympic-ridge-zen-6-ryzen-desktop-cpus-launching-2027/" target="_blank" rel="noopener">Zen 6</a>、<a href="https://www.tomshardware.com/pc-components/cpus/intels-core-ultra-400-nova-lake-launch-schedule-leaks-out-mass-production-in-q4-first-nova-lake-cpus-in-q1-2027" target="_blank" rel="noopener">Nova Lake</a>、<a href="https://www.tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028" target="_blank" rel="noopener">NVIDIA 下一代</a>。代装：<a href="https://www.canadacomputers.com/en/services" target="_blank" rel="noopener">Canada Computers 服务页</a>。</li>
+        <li>ROG 20 周年：四件套的价和库存看 <a href="https://www.canadacomputers.com/en/graphics-cards/292006/asus-rog-20th-anniversary-components-limited-edition-gpu-motherboard-aio-psu-chassis.html" target="_blank" rel="noopener">Canada Computers</a>、<a href="https://www.memoryexpress.com/Brand/asus/ASUSROG20thComponents.Offer.aspx" target="_blank" rel="noopener">Memory Express</a>；规格是华硕官网的<a href="https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-edition-20/spec/" target="_blank" rel="noopener">主板</a>、<a href="https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-p32g-edition-20/spec/" target="_blank" rel="noopener">显卡</a>、<a href="https://rog.asus.com/power-supply-units/rog-thor/rog-thor-3000t3-gaming-edition-20/spec/" target="_blank" rel="noopener">电源</a>、<a href="https://rog.asus.com/ca-en/cases/rog-gr20-edition-20/spec/" target="_blank" rel="noopener">机箱</a>页；内存看 <a href="https://videocardz.com/newz/asus-rog-launches-its-first-ddr5-memory-kit-with-48gb-capacity-and-ddr5-6000-cl26-specs" target="_blank" rel="noopener">VideoCardz</a>。汇率用<a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener">加拿大央行</a> 12 月 24 日的：1 美元 1.4339 加元，1 人民币 0.2147 加元。</li>
+      </ul>
+    </div>
   </div>
-  <div>
-    <h3>为什么没放，要不要等</h3>
-    <ul>
-      <li>96GB 两条装的内存要 $3,362（Best Buy 平台上的第三方），128GB 两条装的 Best Buy 没搜到。四条一套的 128GB 要 $5,390，速度还要降。</li>
-      <li>Threadripper（24 核以上的工作站 CPU）：32 核的光 CPU 就要 $3,399，还要专门的主板和服务器内存，整套贵一倍多，打游戏反而不如 X3D。</li>
-      <li>Intel：下一代 Nova Lake 要明年才出，现在的 Core Ultra 9 打游戏不如 X3D。</li>
-      <li>AMD 下一代 Zen 6 最早明年 1 月发布，也有消息说要拖到年中；这次买的 X870E 主板到时能直接换 CPU。NVIDIA 下一代显卡有报道说要到 2028 年，这两年最好的就是 5090。</li>
-    </ul>
-  </div>
-  <div class="src">
-    <h3>数据从哪来</h3>
-    <ul>
-      <li>价格和库存（12 月 26 日，Dell 是 25 日）：<a href="https://www.bestbuy.ca/en-ca" target="_blank" rel="noopener">Best Buy 加拿大</a>、<a href="https://www.amazon.ca/" target="_blank" rel="noopener">Amazon.ca</a>、<a href="https://www.dell.com/en-ca/shop/desktop-computers/spd/alienwarearea51aat2265" target="_blank" rel="noopener">Dell 加拿大</a> 的商品页逐个查的。5090 在 Newegg 的价和 Memory Express 的价来自加拿大比价网站 <a href="https://www.gpuprix.com/gpus/geforce-rtx-5090" target="_blank" rel="noopener">GPUPrix</a>，5090 都标了约。</li>
-      <li>4K 帧数：<a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware 显卡天梯</a>（11 月 18 日更新）。CPU：<a href="https://tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-vs-ryzen-9-9950x3d-cpu-faceoff" target="_blank" rel="noopener">9950X3D2 和 9950X3D 对比</a>。主板：<a href="https://www.tomshardware.com/pc-components/motherboards/asus-rog-crosshair-x870e-dark-hero-motherboard-review" target="_blank" rel="noopener">Dark Hero 评测</a>。</li>
-      <li>以后的新品：<a href="https://wccftech.com/amd-olympic-ridge-zen-6-ryzen-desktop-cpus-launching-2027/" target="_blank" rel="noopener">Zen 6</a>、<a href="https://www.tomshardware.com/pc-components/cpus/intels-core-ultra-400-nova-lake-launch-schedule-leaks-out-mass-production-in-q4-first-nova-lake-cpus-in-q1-2027" target="_blank" rel="noopener">Nova Lake</a>、<a href="https://www.tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028" target="_blank" rel="noopener">NVIDIA 下一代</a>。代装：<a href="https://www.canadacomputers.com/en/services" target="_blank" rel="noopener">Canada Computers 服务页</a>。</li>
-      <li>ROG 20 周年：四件套的价和库存看 <a href="https://www.canadacomputers.com/en/graphics-cards/292006/asus-rog-20th-anniversary-components-limited-edition-gpu-motherboard-aio-psu-chassis.html" target="_blank" rel="noopener">Canada Computers</a>、<a href="https://www.memoryexpress.com/Brand/asus/ASUSROG20thComponents.Offer.aspx" target="_blank" rel="noopener">Memory Express</a>；规格是华硕官网的<a href="https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-edition-20/spec/" target="_blank" rel="noopener">主板</a>、<a href="https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-p32g-edition-20/spec/" target="_blank" rel="noopener">显卡</a>、<a href="https://rog.asus.com/power-supply-units/rog-thor/rog-thor-3000t3-gaming-edition-20/spec/" target="_blank" rel="noopener">电源</a>、<a href="https://rog.asus.com/ca-en/cases/rog-gr20-edition-20/spec/" target="_blank" rel="noopener">机箱</a>页；内存看 <a href="https://videocardz.com/newz/asus-rog-launches-its-first-ddr5-memory-kit-with-48gb-capacity-and-ddr5-6000-cl26-specs" target="_blank" rel="noopener">VideoCardz</a>。汇率用<a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener">加拿大央行</a> 12 月 24 日的：1 美元 1.4339 加元，1 人民币 0.2147 加元。</li>
-      <li>多核快多少是按核数估的，装好以后实测为准。</li>
-    </ul>
-  </div>
-</div></section>
-
-<div class="dock"><div class="in">
-  <div class="sum">合计<b id="dt"></b><span id="dtx"></span></div>
-  <button type="button" class="cp" id="cp">复制清单</button>
-</div></div>
+</main>
+</div>
 
 <script>
 {
-const BB='https://www.bestbuy.ca/en-ca/product/',ME='https://www.memoryexpress.com/Products/';
-const SLOT2=n=>['空',n,'空',n];
 const D={
  pb:{h:'整机',sub:'买回来插电就用',o:[
   {id:'aw',n:'Alienware Area-51',d:'Ryzen 9 9950X3D2 · RTX 5090 · 64GB DDR5-6400 · 2TB Gen5 硬盘 · 360 水冷 · 1500W',p:18649.99,s:'Dell 官网 · 特价没了，现在是原价',lv:'ok',u:'https://www.dell.com/en-ca/shop/desktop-computers/spd/alienwarearea51aat2265',ul:'去 Dell 看',rec:1,e:'比 12 月 1 日贵 $6,650。自带 Windows 11 家庭版和键盘鼠标，保修 1 年上门修',
-   x:{cpu:'Ryzen 9 9950X3D2',cd:'16 核',cool:'散热：360 水冷',c:16,tr:1.8,gb:64,sl:SLOT2('32GB'),gpu:'RTX 5090',fps:110.8,gd:'32GB',ssd:'2TB Gen5 系统',tb:2,psu:'1500W',cap:'Alienware 整机：主板、电源、机箱是 Dell 自己的，带 Windows 11 家庭版。'}},
+   x:{c:16,gb:64,tb:2,fps:110.8,inc:[['CPU','Ryzen 9 9950X3D2'],['散热','360 水冷'],['主板','Dell 专用的'],['内存','64GB DDR5-6400'],['显卡','RTX 5090 32GB'],['硬盘','2TB PCIe 5.0'],['电源','1500W，Dell 专用的'],['机箱','Alienware Area-51'],['系统','Windows 11 家庭版']]}},
   {id:'acer',n:'Acer 水冷整机',d:'Ryzen 7 9800X3D · RTX 5090 · 32GB · 2TB',p:13003.49,dis:1,s:'Best Buy 平台上没货了',lv:'no',u:'https://www.bestbuy.ca/en-ca/product/acer-america-acer-r7-9800x3d-rtx-5090-32gb-ddr5-ram-2tb-ssd-liquid-cooling-gaming-pc-win11-nitro-n80-181-ur19-windows-11-home/20199257',e:'只有 8 核和 32GB',
-   x:{cpu:'Ryzen 7 9800X3D',cd:'8 核',cool:'散热：水冷',c:8,tr:1.1,gb:32,sl:SLOT2('16GB'),gpu:'RTX 5090',fps:110.8,gd:'32GB',ssd:'2TB 系统',tb:2,psu:'整机自带',cap:'Acer 整机，Best Buy 平台上 Newegg Canada 卖的。'}},
+   x:{c:8,gb:32,tb:2,fps:110.8,inc:[['CPU','Ryzen 7 9800X3D'],['散热','水冷'],['内存','32GB DDR5'],['显卡','RTX 5090 32GB'],['硬盘','2TB'],['系统','Windows 11 家庭版']]}},
   {id:'zonic',n:'Zonic 水冷整机',d:'Ryzen 9 9950X3D · RTX 5090 · 64GB · 2TB · B850 主板',p:18120.87,s:'第三方 Zonicpc（Best Buy 平台）· 剩 2 台',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/zonic-gaming-pc-liquid-cooled-amd-ryzen-9-9950x3d-rtx-5090-64gb-ddr5-ram-2tb-m-2-ssd-b850-wifi-bluetooth-windows-11-pro-ai-ready/20227743',e:'配置跟 Alienware 差不多，便宜 $529；第三方卖家，主板是 B850',
-   x:{cpu:'Ryzen 9 9950X3D',cd:'16 核',cool:'散热：水冷',c:16,tr:1.8,gb:64,sl:SLOT2('32GB'),gpu:'RTX 5090',fps:110.8,gd:'32GB',ssd:'2TB 系统',tb:2,psu:'整机自带',cap:'Zonic 整机，主板是 B850，Best Buy 平台上的第三方卖家。'}},
+   x:{c:16,gb:64,tb:2,fps:110.8,inc:[['CPU','Ryzen 9 9950X3D'],['散热','水冷'],['主板','B850'],['内存','64GB DDR5'],['显卡','RTX 5090 32GB'],['硬盘','2TB'],['系统','Windows 11 Pro']]}},
   {id:'rog',n:'ASUS ROG G700',d:'Core Ultra 9 285K · RTX 5090 · 64GB · 2TB',p:5999.99,dis:1,s:'Best Buy 自营 · 卖完了',lv:'no',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-g700-gaming-pc-rtx-5090-intel-core-ultra-9-285k-64gb-memory-2tb-ssd/19178710',e:'原价最划算的一台，早就卖完了'}]},
  cpu:{h:'CPU',sub:'都是 AMD AM5',o:[
-  {id:'9950x3d2',n:'Ryzen 9 9950X3D2',d:'16 核，两组核心都带 3D 缓存',p:1179.99,s:'Best Buy 自营 · 有货 8 个 · 原价 $1,229.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d2-dual-edition-16-core-5-6ghz-am5-processor/19851788',c:16,tr:1.8,top:1,y20:1,e:'现在最强的 AM5 CPU。评测里打游戏跟 9950X3D 几乎一样，干活快约 4%；亚马逊现在买不到'},
-  {id:'9950x3d',n:'Ryzen 9 9950X3D',d:'16 核，一组核心带 3D 缓存',p:804.98,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DVZSG8D5',alt:{n:'Best Buy',p:804.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d-16-core-am5-processor/19192122'},c:16,tr:1.8,rec:1,e:'多核跟 9950X3D2 差不多，游戏差不到 1%，便宜 $375'},
-  {id:'9850x3d',n:'Ryzen 7 9850X3D',d:'8 核，带 3D 缓存',p:599.98,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0G8JMLXNQ',ul:'去 Amazon 看',alt:{n:'Best Buy',p:599.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-7-9850x3d-8-core-5-6ghz-am5-processor/19717479'},c:8,tr:1.1,e:'打游戏最快的之一，但只有 8 核，多核跟现在差不多'}]},
- cool:{h:'CPU 散热',sub:'全是 ROG 的 360 水冷',o:[
+  {id:'9950x3d2',n:'Ryzen 9 9950X3D2',d:'16 核，两组核心都带 3D 缓存',p:1179.99,s:'Best Buy 自营 · 有货 8 个 · 原价 $1,229.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d2-dual-edition-16-core-5-6ghz-am5-processor/19851788',c:16,top:1,y20:1,e:'现在最强的 AM5 CPU。评测里打游戏跟 9950X3D 几乎一样，干活快约 4%；亚马逊现在买不到'},
+  {id:'9950x3d',n:'Ryzen 9 9950X3D',d:'16 核，一组核心带 3D 缓存',p:804.98,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DVZSG8D5',alt:{n:'Best Buy',p:804.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d-16-core-am5-processor/19192122'},c:16,rec:1,e:'多核跟 9950X3D2 差不多，游戏差不到 1%，便宜 $375'},
+  {id:'9850x3d',n:'Ryzen 7 9850X3D',d:'8 核，带 3D 缓存',p:599.98,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0G8JMLXNQ',ul:'去 Amazon 看',alt:{n:'Best Buy',p:599.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-7-9850x3d-8-core-5-6ghz-am5-processor/19717479'},c:8,e:'打游戏最快的之一，但只有 8 核，多核跟现在差不多'}]},
+ cool:{h:'CPU 散热',s:'散热',sub:'全是 ROG 的 360 水冷',o:[
   {id:'e20',set:1,y20:1,n:'ROG Ryujin 360 20 周年版',d:'360 水冷，20 周年主板自带的，铜底同时压 CPU 和供电',p:0,pt:'在四件套里',rad:360,e:'跟主板是一体的，不能换别的水冷'},
   {id:'ryujin',n:'ROG Ryujin III 360 ARGB Extreme',d:'360 水冷，水泵上带屏幕',p:379.99,s:'Amazon.ca 自营 · 剩 5 个，还在补货',lv:'ok',u:'https://www.amazon.ca/dp/B0DPPBVSNC',ul:'去 Amazon 看',alt:{n:'Best Buy',p:409.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryujin-iii-360-argb-extreme-360mm-cpu-cooling-fan-black/19831852'},rad:360,top:1,e:'ROG 最顶的水冷，只比 Strix 带屏幕的贵 $30'},
   {id:'ryuo4',n:'ROG Ryuo IV SLC 360 ARGB',d:'360 水冷，带屏幕，水管短一点',p:469.80,s:'Amazon.ca · 第三方 Canada Direct · 只剩 1 个',lv:'lo',u:'https://www.amazon.ca/dp/B0FP48R8QG',ul:'去 Amazon 看',alt:{n:'Best Buy',p:529.19,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryuo-iv-slc-360-argb-all-in-one-cpu-liquid-cooler-with-shortened-tubing-maximizes-a-clean-aesthetic-curved-6-67-inch-amoled-display-supports/20201076'},rad:360,e:'新款，第三方卖得贵'},
@@ -248,7 +268,7 @@ const D={
   {id:'tz48',n:'G.Skill Trident Z5 Neo 48GB',d:'2 条 24GB · DDR5-6000 CL26，AMD 专用',p:1803.17,s:'Amazon.ca · 亚马逊美国发货，剩 6 套',lv:'lo',u:'https://www.amazon.ca/dp/B0F1X4BC4L',ul:'去 Amazon 看',gb:48,e:'延迟最低的一套，但跟 64GB 差不多贵，还少 16GB'},
   {id:'tc48',n:'TeamGroup T-Create Expert 48GB',d:'2 条 24GB · DDR5-6400 CL32',p:1395.54,s:'Amazon.ca · TeamGroup 官方店 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0CQP3ZGNM',ul:'去 Amazon 看',gb:48,e:'延迟低一点，但跟 64GB 的 Vengeance RS 一个价'},
   {id:'k128',n:'Kingston Fury Beast 128GB',d:'4 条 32GB · DDR5-5600 CL40',p:5389.97,s:'第三方 Simple Boutique · 剩 2 套',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/kingston-128gb-4x32gb-ddr5-5600mt-s-cl40-fury-beast-black-xmp-kf556c40bbk4-128/17118827',gb:128,e:'插满 4 条，速度降到 5600，比 64GB 贵 $3,539'}]},
- gpu:{h:'显卡',sub:'5090 这个月又涨了一大截，几张之间快慢差不到 3%。亚马逊上 $9,299 到 $10,099 的 5090 别买，原因看下面的说明。4K 帧数是 Tom\'s Hardware 测的 11 个游戏平均，最高画质，不开 DLSS',o:[
+ gpu:{h:'显卡',sub:'5090 这个月又涨了一大截，最便宜也要约 $11,969，是发售价 $2,899 的四倍，现在买不划算；几张 5090 之间快慢差不到 3%。亚马逊上 $9,299 到 $10,099 的 5090 别买，原因写在最下面。4K 帧数是 Tom\'s Hardware 测的 11 个游戏平均，最高画质，不开 DLSS',o:[
   {id:'e20',set:1,y20:1,n:'ROG Astral RTX 5090 20 周年版',d:'32GB · 风冷，卡长 36 厘米、占 4.7 槽，侧面一块 6.67 寸屏',p:15189.96,pu:'四件套一起的价',s:'四件套一起的价 · Canada Computers 卖完了 · 每人限一套',lv:'no',u:'https://www.canadacomputers.com/en/graphics-cards/292006/asus-rog-20th-anniversary-components-limited-edition-gpu-motherboard-aio-psu-chassis.html',ul:'去 Canada Computers 看',u2:'https://www.memoryexpress.com/Brand/asus/ASUSROG20thComponents.Offer.aspx',l2:'去 Memory Express 看',fps:110.8,w:1200,e:'主板带水冷、显卡、电源、机箱都在这个价里。单买一张 ROG Astral 5090 就要约 $14,720，按这个价买得到的话很划算'},
   {id:'astral90',n:'ROG Astral RTX 5090',d:'32GB · 风冷，卡长 36 厘米',p:14720,s:'Newegg · 比价网站显示有货',lv:'lo',ul:'去 Newegg 看',ap:1,u:'https://www.newegg.ca/asus-rog-astral-rog-astral-rtx5090-o32g-gaming-geforce-rtx-5090-32gb-graphics-card-triple-fans/p/N82E16814126751',fps:110.8,w:1000,e:'ROG 自己的 5090，有货了但很贵；Best Buy、Memory Express 还是缺货'},
   {id:'liq',n:'MSI RTX 5090 Suprim Liquid SOC',d:'32GB · 一体水冷',p:13557,ap:1,s:'Newegg · 比价网站显示有货',lv:'lo',u:'https://www.newegg.ca/msi-rtx-5090-32g-suprim-liquid-soc-geforce-rtx-5090-32gb-graphics-card-liquid-cooler/p/N82E16814137916',ul:'去 Newegg 看',fps:110.8,w:1000,liq:1,top:1,e:'最安静、温度最低的 5090；自带一个 360 水冷排'},
@@ -294,11 +314,11 @@ const D={
 D.diskx={h:'加硬盘',sub:'整机自带 2TB，还能再加几块，最多 3 块',multi:1,o:D.disk.o};
 const ROWS={diy:['cpu','cool','board','ram','gpu','disk','psu','case','os','mon','kb','ms'],pb:['pb','diskx']};
 const PRE=[
- {k:'A',n:'ROG 全部最顶',m:'diy',top:1,s:{cpu:'9950x3d2',cool:'ryujin',board:'glacial',ram:'c64',gpu:'astral90',disk:{s4:1},psu:'thor1600',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'Glacial 主板、Ryujin 水冷、Thor 1600W、ROG Astral 5090。比 B 贵约 $2,495，用起来跟 B 差不多，游戏只快几个百分点'},
- {k:'B',n:'ROG 全家桶 + 5090',m:'diy',s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral90',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'C 换成 ROG Astral 5090，贵约 $11,450。4K 约 111 帧（5080 是 77 帧）'},
- {k:'C',n:'ROG 全家桶 + 5080',m:'diy',rec:1,s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral80',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'主板、散热、电源、机箱、显卡全是 ROG，每样都能在 Amazon 或 Best Buy 买到。4K 约 77 帧，是 5090 的七成'},
- {k:'D',n:'Alienware 整机',m:'pb',s:{pb:'aw',diskx:{}},d:'不是 ROG。9950X3D2 加 5090，特价没了，比 B 便宜约 $2,361；硬盘只有 2TB，电源和主板是 Dell 专用的'},
- {k:'E',n:'ROG 20 周年全家桶',m:'diy',tag:'你发的',s:{cpu:'9950x3d2',cool:'e20',board:'e20',ram:'e20',gpu:'e20',disk:{s4:1},psu:'e20',case:'e20',os:'pro',mon:'e20',kb:'e20',ms:'e20'},d:'截图里那一套，一件没少。四件套卖完了，内存这边没正式卖，剩下的都有货；不算显示器、键盘、鼠标约 $20,868'}
+ {k:'A',n:'ROG 全部最顶',m:'diy',top:1,s:{cpu:'9950x3d2',cool:'ryujin',board:'glacial',ram:'c64',gpu:'astral90',disk:{s4:1},psu:'thor1600',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'Glacial 主板、Ryujin 水冷、Thor 1600W、Astral 5090。比 B 贵约 $2,495，用起来差不多'},
+ {k:'B',n:'ROG 全家桶 + 5090',m:'diy',s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral90',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'C 换成 ROG Astral 5090，贵约 $11,450。4K 约 111 帧，5080 是 77 帧'},
+ {k:'C',n:'ROG 全家桶 + 5080',m:'diy',rec:1,s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral80',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'每样都能在 Amazon 或 Best Buy 买到。4K 约 77 帧，是 5090 的七成'},
+ {k:'D',n:'Alienware 整机',m:'pb',s:{pb:'aw',diskx:{}},d:'不是 ROG。9950X3D2 加 5090，比 B 便宜约 $2,361；硬盘只有 2TB，电源和主板是 Dell 专用的'},
+ {k:'E',n:'ROG 20 周年全家桶',m:'diy',tag:'你发的',s:{cpu:'9950x3d2',cool:'e20',board:'e20',ram:'e20',gpu:'e20',disk:{s4:1},psu:'e20',case:'e20',os:'pro',mon:'e20',kb:'e20',ms:'e20'},d:'截图里那一套。四件套卖完了，内存这边没正式卖；不算显示器、键盘、鼠标约 $20,868'}
 ];
 // 四件套一起卖：选中一样，另外几样跟着选；换掉一样，另外几样换回单卖的推荐款
 const SETR=['board','cool','gpu','psu','case'],recOf=r=>D[r].o.find(o=>o.rec&&!o.dis).id;
@@ -307,21 +327,21 @@ function link(r,id){
  if(id==='e20'){for(const k of SETR)st.s[k]='e20'}
  else for(const k of SETR)if(k!==r&&st.s[k]==='e20')st.s[k]=recOf(k);
 }
-const PER=['mon','kb','ms'],perSum=()=>PER.reduce((a,r)=>a+(get(r).p||0),0);
-const AWP=18649.99;
-const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const fp=o=>o.ap?'约 $'+Math.round(o.p).toLocaleString('en-US'):fmt(o.p);
-const money=(t,ap)=>ap?'约 $'+Math.round(t).toLocaleString('en-US'):fmt(t);
+const PER=['mon','kb','ms'],AWP=18649.99;
 const $=id=>document.getElementById(id);
+const r2=n=>Math.round(n*100)/100;
+const tx=p=>Math.round(p*113)/100; // 含 13% 税，四舍五入到分；左边每行都用它，合计是各行加起来
+const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=(n,ap)=>ap?'约 $'+Math.round(n).toLocaleString('en-US'):fmt(n);
 const capOf=r=>r==='diskx'?3:4;
 const cnt=q=>Object.values(q||{}).reduce((a,b)=>a+b,0);
 const sameQ=(a,b)=>{a=a||{};b=b||{};for(const k of new Set([...Object.keys(a),...Object.keys(b)]))if((a[k]||0)!==(b[k]||0))return false;return true};
 const clone=o=>JSON.parse(JSON.stringify(o));
-let st={m:'diy',s:Object.assign({pb:'aw',diskx:{}},clone(PRE[2].s))};
-try{const v=JSON.parse(localStorage.getItem('pcrog2')||'null');if(v&&v.s&&(v.m==='diy'||v.m==='pb'))st={m:v.m,s:Object.assign(st.s,v.s)}}catch(e){}
+const load=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&v.s&&(v.m==='diy'||v.m==='pb')?v:null}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const base=v=>({m:v.m,s:Object.assign({pb:'aw',diskx:{}},clone(PRE[2].s),clone(v.s))});
+let st=base(load('pcrog2')||PRE[2]),mine=load('pcrog2_mine');
 const get=r=>D[r].o.find(o=>o.id===st.s[r])||D[r].o[0];
-const dkey=()=>st.m==='pb'?'diskx':'disk';
-const disks=()=>{const q=st.s[dkey()]||{};return D.disk.o.filter(o=>q[o.id]>0).map(o=>[o,q[o.id]])};
 function fix(){
  const ns=SETR.filter(k=>st.s[k]==='e20').length;if(ns&&ns<SETR.length)for(const k of SETR)if(st.s[k]==='e20')st.s[k]=recOf(k);
  for(const r of Object.keys(D)){
@@ -335,116 +355,138 @@ function fix(){
   if(!R.o.find(o=>o.id===st.s[r]&&!o.dis))st.s[r]=(R.o.find(o=>o.rec&&!o.dis)||R.o.find(o=>!o.dis)).id;
  }
 }
-function totals(m,s){
- let t=0,ap=false;
+// 一套配置拆成一行一行：p 是税前，a 是税后。左边的单子、合计、复制清单都从这里出
+function lines(m,s){
+ const L=[];
  for(const r of ROWS[m]){
-  const R=D[r];
-  if(R.multi){const q=s[r]||{};for(const o of R.o)if(q[o.id])t+=o.p*q[o.id];continue}
-  const o=R.o.find(x=>x.id===s[r]);if(o&&o.p&&!o.dis){t+=o.p;if(o.ap)ap=true}
+  const R=D[r],lab=R.s||R.h;
+  if(R.multi){
+   const got=R.o.filter(o=>(s[r]||{})[o.id]>0);
+   got.forEach((o,i)=>{const k=s[r][o.id],p=r2(o.p*k);L.push({r,lab:i?'':lab,o,k,p,a:tx(p)})});
+   if(!got.length)L.push({r,lab,k:0,p:0,a:0});
+   continue;
+  }
+  const o=R.o.find(x=>x.id===s[r]);
+  L.push({r,lab,o,k:1,p:o.p||0,a:tx(o.p||0),ap:!!o.ap});
  }
- return {t,ap};
+ return L;
 }
+const totals=L=>({t:r2(L.reduce((n,l)=>n+l.p,0)),a:r2(L.reduce((n,l)=>n+l.a,0)),ap:L.some(l=>l.ap)});
+const same=p=>p.m===st.m&&ROWS[p.m].every(r=>D[r].multi?sameQ(p.s[r],st.s[r]):p.s[r]===st.s[r]);
+
+/* ---------- 右边 ---------- */
 function optHTML(r,o){
  const R=D[r],pill=(o.top?'<span class="pill top">最强</span>':'')+(o.rec?'<span class="pill">推荐</span>':'')+(o.y20?'<span class="pill y">你发的</span>':'');
- const price=o.dis?'卖完了':o.pt||(o.p?fp(o):'不花钱');
+ const word=o.dis?'卖完了':o.pt||(o.p?'':'不花钱');
+ const price='<div class="p'+(word?' tx':'')+'">'+(word||money(o.p,o.ap)+'<small>'+(R.multi?'一块，税前':o.set?'四件套一起，税前':'税前')+'</small>')+pill+'</div>';
  const links=(o.u||o.u2)?'<div class="lk">'+(o.u?'<a href="'+o.u+'" target="_blank" rel="noopener">'+(o.ul||'去 Best Buy 看')+'</a>':'')+(o.u2?'<a href="'+o.u2+'" target="_blank" rel="noopener">'+o.l2+'</a>':'')+'</div>':'';
- const head='<div class="t"><span class="n">'+o.n+pill+'</span><span class="p">'+price+(R.multi?'<small> 一块</small>':'')+'</span></div>'+(o.d?'<div class="d">'+o.d+'</div>':'')+(o.s?'<div class="s '+(o.lv||'ok')+'">'+o.s+'</div>':'')+(o.alt?'<div class="alt">'+o.alt.n+' 卖'+(o.alt.l?' '+o.alt.l:'')+' '+fmt(o.alt.p)+(Math.abs(o.alt.p-o.p)<1?'，一样价':o.alt.p>o.p?'，贵 '+fmt(o.alt.p-o.p):'，便宜 '+fmt(o.p-o.alt.p))+' <a href="'+o.alt.u+'" target="_blank" rel="noopener">去看</a></div>':'')+(o.e?'<div class="e">'+o.e+'</div>':'');
+ const head='<div class="t"><span class="n">'+o.n+'</span><i class="ck" aria-hidden="true"></i></div>'+price+(o.d?'<div class="d">'+o.d+'</div>':'')+(o.s?'<div class="s '+(o.lv||'ok')+'">'+o.s+'</div>':'')+(o.alt?'<div class="alt">'+o.alt.n+' 卖'+(o.alt.l?' '+o.alt.l:'')+' '+fmt(o.alt.p)+(Math.abs(o.alt.p-o.p)<1?'，一样价':o.alt.p>o.p?'，贵 '+fmt(o.alt.p-o.p):'，便宜 '+fmt(o.p-o.alt.p))+' <a href="'+o.alt.u+'" target="_blank" rel="noopener">去看</a></div>':'')+(o.e?'<div class="e">'+o.e+'</div>':'');
  if(R.multi)return '<div class="op" role="group" aria-label="'+o.n+'" data-r="'+r+'" data-id="'+o.id+'">'+head+
   '<div class="qty"><button type="button" class="qb" data-d="-1" aria-label="'+o.n+' 少一块">−</button><b class="qn" aria-live="polite">0</b><button type="button" class="qb" data-d="1" aria-label="'+o.n+' 多一块">+</button><span class="qt"></span></div>'+links+'</div>';
  return '<div class="op'+(o.dis?' dis':'')+'" role="radio" aria-checked="false" tabindex="'+(o.dis?-1:0)+'" aria-disabled="'+(o.dis?'true':'false')+'" data-r="'+r+'" data-id="'+o.id+'">'+head+links+'</div>';
 }
+let cur='';
+const mark=()=>document.querySelectorAll('#rows .r').forEach(el=>el.classList.toggle('cur',!!cur&&el.dataset.r===cur));
+const spy=new IntersectionObserver(es=>{for(const e of es){const r=e.target.dataset.r;if(e.isIntersecting)cur=r;else if(cur===r)cur=''}mark()},{rootMargin:'-11% 0px -88% 0px'});
 function buildRows(){
- $('cfg').innerHTML=ROWS[st.m].map(r=>{const R=D[r];
-  return '<div class="row"><div><h3>'+R.h+'</h3><div class="cur">'+R.sub+'</div></div><div class="opts"'+(R.multi?'':' role="radiogroup"')+' aria-label="'+R.h+'">'+R.o.map(o=>optHTML(r,o)).join('')+'</div></div>';
- }).join('');
  const pb=st.m==='pb';
+ $('cfg').innerHTML=ROWS[st.m].map(r=>{const R=D[r];
+  return '<section class="sec" id="sec-'+r+'" data-r="'+r+'"><h3>'+R.h+'</h3><p class="sub">'+R.sub+'</p><div class="opts"'+(R.multi?'':' role="radiogroup"')+' aria-label="'+R.h+'">'+R.o.map(o=>optHTML(r,o)).join('')+'</div><ul class="warn" id="tip-'+r+'" hidden></ul></section>';
+ }).join('');
  $('mDiy').classList.toggle('on',!pb);$('mPb').classList.toggle('on',pb);
  $('mDiy').setAttribute('aria-pressed',String(!pb));$('mPb').setAttribute('aria-pressed',String(pb));
+ spy.disconnect();cur='';document.querySelectorAll('.sec').forEach(el=>spy.observe(el));
 }
 function buildPre(){
- $('pre').innerHTML=PRE.map((p,i)=>{const {t,ap}=totals(p.m,Object.assign({},st.s,p.s));
-  return '<button type="button" class="pc" data-i="'+i+'"><span class="nm"><i>'+p.k+'</i>'+p.n+(p.top?'<span class="pill top">最强</span>':'')+(p.rec?'<span class="pill">推荐</span>':'')+(p.tag?'<span class="pill y">'+p.tag+'</span>':'')+'</span><span class="pr">'+money(t,ap)+'</span><span class="tx">含税约 '+fmt(t*1.13)+'</span><span class="ds">'+p.d+'</span></button>'}).join('');
+ $('pre').innerHTML=PRE.map((p,i)=>{const {t,ap}=totals(lines(p.m,p.s));
+  return '<button type="button" class="pc" data-i="'+i+'"><span class="nm"><span><i>'+p.k+'</i>'+p.n+'</span>'+(p.top?'<span class="pill top">最强</span>':'')+(p.rec?'<span class="pill">推荐</span>':'')+(p.tag?'<span class="pill y">'+p.tag+'</span>':'')+'</span><span class="pr">'+money(t,ap)+'<small>税前</small></span><span class="ds">'+p.d+'</span></button>'}).join('');
 }
-function slot(el,txt,on){el.textContent=txt;el.classList.toggle('on',on)}
-function spec(){
- const ds=disks(),L=[];for(const [o,k] of ds)for(let i=0;i<k;i++)L.push(o.tb+'TB '+o.sn);
- const dtb=ds.reduce((a,[o,k])=>a+o.tb*k,0),dp=ds.reduce((a,[o,k])=>a+o.p*k,0);
- if(st.m==='pb'){const x=get('pb').x;return Object.assign({},x,{tb:x.tb+dtb,m2:[x.ssd].concat(L),pr:{ssdP:dp?'加 '+fmt(dp):''}})}
- const cpu=get('cpu'),cool=get('cool'),ram=get('ram'),gpu=get('gpu'),psu=get('psu'),bd=get('board'),cs=get('case'),os=get('os');
- if(L.length)L[0]+=' 系统';
- return {cpu:cpu.n,cd:cpu.c+' 核',cool:'散热：'+cool.n+(cool.p?' '+fmt(cool.p):''),c:cpu.c,tr:cpu.tr,gb:ram.gb,sl:ram.gb===128?['32GB','32GB','32GB','32GB']:SLOT2((ram.gb/2)+'GB'),gpu:gpu.n.replace(/^(MSI|PNY|Gigabyte) /,''),fps:gpu.fps,gd:gpu.d.split(' · ')[0],m2:L,tb:dtb,psu:psu.wl||psu.w+'W',
-  cap:'主板 '+bd.n+' · 机箱 '+cs.n+' · '+os.n+PER.map(get).filter(o=>o.p).map(o=>' · '+o.n).join(''),pr:{cpuP:fp(cpu),ramP:fp(ram),gpuP:(gpu.set?'四件套 ':'')+fp(gpu),ssdP:dp?fmt(dp):'',psuP:psu.set?'套装内':fp(psu)}};
-}
-function pic(x){
- $('cpuN').textContent=x.cpu;$('cpuD').textContent=x.cd;$('coolD').textContent=x.cool;
- $('ramK').textContent='内存 · 共 '+x.gb+'GB';
- ['s0','s1','s2','s3'].forEach((id,i)=>slot($(id),x.sl[i],x.sl[i]!=='空'));
- $('gpuN').textContent=x.gpu;$('gpuD').textContent=x.gd+' · 4K 约 '+Math.round(x.fps)+' 帧';
- ['m0','m1','m2','m3'].forEach((id,i)=>slot($(id),x.m2[i]||'空',!!x.m2[i]));
- $('psuN').textContent=x.psu;
- ['cpuP','ramP','gpuP','ssdP','psuP'].forEach(id=>{$(id).textContent=x.pr[id]||''});
- $('cap').textContent=x.cap;
-}
-function meter(lab,val,sub,f,c){
- return '<div class="mt"><div class="l"><span>'+lab+'</span><b>'+val+'</b></div><div class="bar"><div class="f" style="width:'+Math.min(100,f*100).toFixed(1)+'%"></div><div class="c" style="left:'+(c*100).toFixed(1)+'%"></div></div><div class="s">'+sub+'</div></div>';
-}
-function res(x){
- const pb=st.m==='pb',{t,ap}=totals(st.m,st.s),n=cnt(st.s[dkey()]);
- $('tot').textContent=money(t,ap);$('tax').textContent='含 13% 税约 '+fmt(t*1.13);
- $('dt').textContent=money(t,ap);$('dtx').textContent='含税约 '+fmt(t*1.13);
- $('meters').innerHTML=
-  meter('多核速度','约 '+x.tr+' 倍',x.c+' 核；竖线是现在的 8 核（估的）',x.tr/2,.5)+
-  meter('内存','共 '+x.gb+'GB','竖线是现在的 32GB',x.gb/128,32/128)+
-  meter('4K 游戏帧数','约 '+Math.round(x.fps)+' 帧','竖线是现在的 4070 SUPER，约 49 帧',x.fps/120,49.2/120)+
-  meter('硬盘','共 '+x.tb+'TB','竖线是现在的 2TB，已经用了约 1.4TB',x.tb/16,2/16);
- const W=[];
- if(x.c===8)W.push(['bad','8 核的多核速度跟现在差不多，要多核快就选 16 核。']);
- if(pb){
-  const o=get('pb');
-  if(o.id==='aw'){
-   W.push(['','12 月 1 日的特价 $11,999.99 已经没了，这是按同样配置在 Dell 官网选出来的价。']);
-   W.push(['','电源和主板是 Dell 自己的规格，以后坏了找 Dell；CPU、内存、显卡、硬盘是通用件，以后能自己换。']);
-   W.push(['','机箱很大：高 57 厘米、深 61 厘米，34.5 公斤，先量一下桌子。']);
-  }else W.push(['','这是 Best Buy 平台上的第三方卖家，退换货要先联系卖家。']);
-  if(!n)W.push(['bad','只有自带的 2TB 硬盘：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。']);
+// 选了什么要注意什么，写在那一样的卡片下面
+function tips(){
+ const T={},add=(r,t,bad)=>(T[r]=T[r]||[]).push('<li'+(bad?' class="bad"':'')+'>'+t+'</li>');
+ if(st.m==='pb'){
+  if(get('pb').id==='aw'){
+   add('pb','12 月 1 日的特价 $11,999.99 已经没了，这是按同样配置在 Dell 官网选出来的价。');
+   add('pb','电源和主板是 Dell 自己的规格，以后坏了找 Dell；CPU、内存、显卡、硬盘是通用件，以后能自己换。');
+   add('pb','机箱很大：高 57 厘米、深 61 厘米，34.5 公斤，先量一下桌子。');
+  }else add('pb','这是 Best Buy 平台上的第三方卖家，退换货要先联系卖家。');
+  if(!cnt(st.s.diskx))add('diskx','只有自带的 2TB 硬盘：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。',1);
  }else{
-  const gpu=get('gpu'),psu=get('psu'),cool=get('cool'),cs=get('case'),bd=get('board'),ram=get('ram'),per=perSum();
-  if(gpu.set){
-   W.push(['bad','主板（带水冷）、显卡、电源、机箱是四件套，Canada Computers 只整套卖，现在写着卖完了，要先打电话问补不补货。换掉其中一样，另外几样也会换回单卖的。']);
-   W.push(['','电源的 3000W 要接 240V 的插座，普通 120V 插座只能出 1600W，带这套够用。']);
-  }
-  if(ram.ap)W.push(['bad','这套 20 周年内存加拿大、美国都没正式卖，价是 eBay 上的，买之前要看清卖家。']);
-  if(per)W.push(['','选的显示器、键盘、鼠标一共 '+fmt(per)+'，不算这些是 '+money(t-per,ap)+'。']);
-  if(psu.w<gpu.w)W.push(['bad',gpu.n+' 要 '+gpu.w+'W 以上的电源，选的只有 '+psu.w+'W。']);
-  if(cool.rad===420&&!cs.r420)W.push(['bad','420 水冷排放不进 '+cs.n+'：换 360 水冷，或者换能装 420 的机箱。']);
-  if(bd.id==='apex'&&ram.gb===128)W.push(['bad','Apex 只有 2 个内存槽，插不了 4 条：换别的主板，或者换两条一套的内存。']);
-  if(!n)W.push(['bad','还没选硬盘：至少要一块装系统。']);
-  else if(x.tb<4)W.push(['bad','一共只有 '+x.tb+'TB：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。']);
-  if(gpu.liq)W.push(['','水冷版显卡自带一个 360 水冷排，机箱要同时装下它和 CPU 的水冷，选的机箱都放得下，装的时候我帮你排位置。']);
-  if(gpu.w>=1000)W.push(['','5090 的电源线要一插到底、别硬弯，插不紧会发热烧坏，装的时候我盯着。']);
-  if(gpu.ap)W.push(['','这张的价格来自比价网站 GPUPrix（12 月 26 日），Newegg 的页面没能打开核对，下单前要先看清是谁卖的。']);
-  if(gpu.w>=1000&&t-per>AWP)W.push(['','Dell 的 Alienware 整机同样是 9950X3D2 加 5090，'+fmt(AWP)+'，比这样配的主机便宜 '+fmt(t-per-AWP)+'，缺点看方案 D。']);
-  if(bd.big)W.push(['','这块是加大板（E-ATX），买机箱前我核对放不放得下。']);
-  if(ram.gb===128)W.push(['','4 条插满，速度要从 6000 降到 5600 左右。']);
-  if(n>=3)W.push(['','插 3 块以上硬盘时，有的 M.2 位会跟别的插槽分带宽，装的时候我按主板说明书排位置。']);
-  W.push(['','主板到手先用 U 盘刷最新 BIOS 再装 CPU（这几块板都能不装 CPU 直接刷），我带你做。']);
-  W.push(['','零件到齐我一步步带你装，第一次大约半天。']);
+  const gpu=get('gpu'),psu=get('psu'),cool=get('cool'),cs=get('case'),bd=get('board'),ram=get('ram'),n=cnt(st.s.disk),tb=dtb('disk');
+  const main=r2(lines('diy',st.s).filter(l=>!PER.includes(l.r)).reduce((a,l)=>a+l.p,0));
+  if(gpu.set)for(const r of ['gpu','board'])add(r,'主板（带水冷）、显卡、电源、机箱是四件套，Canada Computers 只整套卖，现在写着卖完了，先打电话问补不补货。换掉其中一样，另外几样也会换回单卖的。',1);
+  if(ram.ap)add('ram','这套 20 周年内存加拿大、美国都没正式卖，价是 eBay 上的，买之前要看清卖家。',1);
+  if(psu.w<gpu.w)add('psu',gpu.n+' 要 '+gpu.w+'W 以上的电源，选的只有 '+psu.w+'W。',1);
+  if(cool.rad===420&&!cs.r420)add('cool','420 水冷排放不进 '+cs.n+'：换 360 水冷，或者换能装 420 的机箱。',1);
+  if(bd.id==='apex'&&ram.gb===128)add('ram','Apex 只有 2 个内存槽，插不了 4 条：换别的主板，或者换两条一套的内存。',1);
+  if(bd.big)add('board','这块是加大板（E-ATX），买机箱前我核对放不放得下。');
+  if(!n)add('disk','还没选硬盘：至少要一块装系统。',1);
+  else if(tb<4)add('disk','一共只有 '+tb+'TB：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。',1);
+  if(n>=3)add('disk','插 3 块以上硬盘时，有的 M.2 位会跟别的插槽分带宽，装的时候我按主板说明书排位置。');
+  if(gpu.liq)add('gpu','水冷版显卡自带一个 360 水冷排，机箱要同时装下它和 CPU 的水冷，这几个机箱都放得下，装的时候我帮你排位置。');
+  if(gpu.ap)add('gpu','这张的价格来自比价网站 GPUPrix（12 月 26 日），Newegg 的页面没能打开核对，下单前要先看清是谁卖的。');
+  if(gpu.w>=1000)add('gpu','5090 的电源线要一插到底、别硬弯，插不紧会发热烧坏，装的时候我盯着。');
+  if(gpu.w>=1000&&main>AWP)add('gpu','Dell 的 Alienware 整机同样是 9950X3D2 加 5090，税前 '+fmt(AWP)+'，比这样配的主机便宜 '+fmt(main-AWP)+'，缺点看方案 D。');
  }
- $('warn').innerHTML=W.map(w=>'<li class="'+w[0]+'">'+w[1]+'</li>').join('');
+ for(const r of ROWS[st.m]){const el=$('tip-'+r);el.innerHTML=(T[r]||[]).join('');el.hidden=!T[r]}
 }
+
+/* ---------- 左边 ---------- */
+const dtb=r=>D[r].o.reduce((a,o)=>a+o.tb*((st.s[r]||{})[o.id]||0),0);
+// 买不到、装不上的，左边那一行下面标红
+function flags(){
+ const F={};if(st.m==='pb')return F;
+ const gpu=get('gpu'),ram=get('ram'),psu=get('psu'),cool=get('cool');
+ if(gpu.set)F.gpu='四件套一起的价，现在卖完了，要打电话问';
+ if(ram.ap)F.ram='这边没正式卖，是 eBay 上的价';
+ if(get('board').id==='apex'&&ram.gb===128)F.ram='Apex 只有 2 个内存槽，插不了 4 条';
+ if(psu.w<gpu.w)F.psu='功率不够，显卡要 '+gpu.w+'W 以上';
+ if(cool.rad===420&&!get('case').r420)F.cool='放不进选的机箱';
+ if(!cnt(st.s.disk))F.disk='至少要一块装系统';
+ return F;
+}
+const rowHTML=(r,k,v,m,c,f)=>'<button type="button" class="r'+(c||'')+'" data-r="'+r+'"><span class="k">'+k+'</span><span class="v">'+v+(f?'<em>'+f+'</em>':'')+'</span><span class="m'+(/\$/.test(m)?'':' q')+'">'+m+'</span></button>';
+let seen=null,last=null;
+function sheet(hit){
+ const L=lines(st.m,st.s),{t,a,ap}=totals(L),F=flags(),now={};
+ for(const l of L)now[l.r]=(now[l.r]||'')+(l.o?l.o.id+'*'+l.k:'-')+';';
+ const chg=r=>seen&&r in seen&&seen[r]!==now[r]?' chg':'';
+ $('rows').innerHTML=L.map(l=>{
+  const o=l.o,none=!o||o.id==='none';
+  let h=rowHTML(l.r,l.lab,none?(o?'不买':l.r==='disk'?'还没选':'不加'):o.n+(l.k>1?' × '+l.k:''),none?'—':o.pt?'四件套里':money(l.a,l.ap),(none&&!F[l.r]?' no':'')+chg(l.r),F[l.r]);
+  if(l.r==='pb')h+=o.x.inc.map(v=>rowHTML('pb',v[0],v[1],'整机里有',' in'+chg('pb'))).join('');
+  return h}).join('');
+ const x=st.m==='pb'?get('pb').x:{c:get('cpu').c,gb:get('ram').gb,tb:0,fps:get('gpu').fps};
+ $('sum').textContent=x.c+' 核 · 内存 '+x.gb+'GB · 硬盘 '+(x.tb+dtb(st.m==='pb'?'diskx':'disk'))+'TB · 4K 约 '+Math.round(x.fps)+' 帧';
+ $('who').textContent=hit<0?'自己挑的':'方案 '+PRE[hit].k;
+ $('back').hidden=hit<0||!mine;
+ const per=r2(L.filter(l=>PER.includes(l.r)).reduce((n,l)=>n+l.a,0));
+ $('perL').hidden=!per;$('per').textContent=fmt(per);
+ $('t0').textContent=money(t,ap);$('t1').textContent=money(r2(a-t),ap);$('tot').textContent=money(a,ap);
+ const d=last?r2(a-last.a):0,moved=last&&(d||JSON.stringify(seen)!==JSON.stringify(now));
+ if(moved||!last)$('dif').innerHTML='<span class="m0">税前 '+money(t,ap)+(d?' · ':'')+'</span>'+(d?'<span class="'+(d>0?'up':'dn')+'">比刚才'+(d>0?'多 ':'少 ')+money(Math.abs(d),ap||last.ap)+'</span>':'');
+ if(moved){const b=$('tot');b.classList.remove('chg');void b.offsetWidth;b.classList.add('chg');
+  const el=$('rows').querySelector('.chg'),bx=$('body');
+  if(el&&bx.scrollHeight>bx.clientHeight){const y=el.offsetTop-bx.offsetTop;if(y<bx.scrollTop||y+el.offsetHeight>bx.scrollTop+bx.clientHeight)bx.scrollTop=y-60}}
+ seen=now;last={a,ap};mark();
+}
+
+/* ---------- 点了以后 ---------- */
 function sync(){
  fix();
  document.querySelectorAll('.op').forEach(el=>{const r=el.dataset.r,R=D[r];
   if(R.multi){const q=st.s[r]||{},k=q[el.dataset.id]||0,o=R.o.find(x=>x.id===el.dataset.id),full=cnt(q)>=capOf(r);
    el.classList.toggle('on',k>0);el.querySelector('.qn').textContent=k;
    el.querySelector('[data-d="-1"]').disabled=k<=0;el.querySelector('[data-d="1"]').disabled=full||k>=(o.max||9);
-   el.querySelector('.qt').textContent=k>1?'共 '+fmt(o.p*k):'';return}
+   el.querySelector('.qt').textContent=k>1?'税前共 '+fmt(o.p*k):'';return}
   const on=st.s[r]===el.dataset.id;el.classList.toggle('on',on);el.setAttribute('aria-checked',String(on))});
- buildPre();
- document.querySelectorAll('.pc').forEach(el=>{const p=PRE[+el.dataset.i];const on=p.m===st.m&&ROWS[p.m].every(r=>D[r].multi?sameQ(p.s[r],st.s[r]):p.s[r]===st.s[r]);el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))});
- const x=spec();pic(x);res(x);
- try{localStorage.setItem('pcrog2',JSON.stringify(st))}catch(e){}
+ const hit=PRE.findIndex(same);
+ document.querySelectorAll('.pc').forEach(el=>{const on=+el.dataset.i===hit;el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on))});
+ save('pcrog2',st);
+ if(hit<0){mine=clone(st);save('pcrog2_mine',mine)}
+ tips();sheet(hit);
 }
+function use(v){const mc=v.m!==st.m;st=base({m:v.m,s:Object.assign({},st.s,clone(v.s))});fix();if(mc)buildRows();sync()}
 function choose(el){if(!el||el.classList.contains('dis'))return;st.s[el.dataset.r]=el.dataset.id;link(el.dataset.r,el.dataset.id);sync()}
 function step(el,d){const r=el.dataset.r,id=el.dataset.id,q=Object.assign({},st.s[r]),o=D[r].o.find(x=>x.id===id);if(d>0&&(cnt(q)>=capOf(r)||(q[id]||0)>=(o.max||9)))return;q[id]=Math.max(0,(q[id]||0)+d);st.s[r]=q;sync()}
 function setMode(m){if(st.m===m)return;st.m=m;fix();buildRows();sync()}
@@ -457,16 +499,20 @@ $('cfg').addEventListener('click',e=>{
  choose(el);
 });
 $('cfg').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('op')&&!D[e.target.dataset.r].multi){e.preventDefault();choose(e.target)}});
-$('pre').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)return;const p=PRE[+b.dataset.i];const mc=p.m!==st.m;st.m=p.m;Object.assign(st.s,clone(p.s));fix();if(mc)buildRows();sync()});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)use(PRE[+b.dataset.i])});
+$('back').addEventListener('click',()=>{if(mine)use(mine)});
 $('mDiy').addEventListener('click',()=>setMode('diy'));
 $('mPb').addEventListener('click',()=>setMode('pb'));
+function openSheet(on){$('sheet').classList.toggle('open',on);$('tg').setAttribute('aria-expanded',String(on));$('tg').textContent=on?'收起':'看配置单'}
+$('tg').addEventListener('click',()=>openSheet(!$('sheet').classList.contains('open')));
+document.addEventListener('click',e=>{if($('sheet').classList.contains('open')&&!e.target.closest('#sheet'))openSheet(false)});
+$('rows').addEventListener('click',e=>{const b=e.target.closest('.r');if(!b)return;openSheet(false);
+ $('sec-'+b.dataset.r).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function listText(){
- const pb=st.m==='pb',out=['新电脑清单（2026-12-26 查的价，加元，税前）',pb?'方式：买整机':'方式：自己配零件'];
- for(const r of ROWS[st.m]){const R=D[r];
-  if(R.multi){const q=st.s[r]||{};for(const o of R.o){const k=q[o.id]||0;if(k)out.push(R.h+'：'+o.n+(o.d?'，'+o.d:'')+'  '+(k>1?k+' 块 × '+fmt(o.p)+' = '+fmt(o.p*k):fmt(o.p))+(o.u?'  '+o.u:''))}continue}
-  const o=get(r);if(o.dis||(!o.p&&!o.set))continue;out.push(R.h+'：'+o.n+(o.d?'，'+o.d:'')+'  '+(o.pt||fp(o)+(o.pu?'（'+o.pu+'）':''))+(o.u?'  '+o.u:''))}
- const {t,ap}=totals(st.m,st.s);
- out.push('合计 '+money(t,ap)+'，含 13% 税约 '+fmt(t*1.13));
+ const pb=st.m==='pb',L=lines(st.m,st.s),{t,a,ap}=totals(L),out=['新电脑清单（2026-12-26 查的价，加元）',pb?'方式：买整机':'方式：自己配零件'];
+ for(const l of L){const o=l.o;if(!o||(!o.p&&!o.set))continue;
+  out.push(D[l.r].h+'：'+o.n+(l.k>1?' × '+l.k:'')+(o.d?'，'+o.d:'')+'  '+(o.pt||'税前 '+money(l.p,l.ap)+'，税后 '+money(l.a,l.ap)+(o.pu?'（'+o.pu+'）':''))+(o.u?'  '+o.u:''))}
+ out.push('税前 '+money(t,ap)+'，13% 税 '+money(r2(a-t),ap)+'，税后合计 '+money(a,ap));
  return out.join('\n');
 }
 const copyOld=t=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();return ok};
@@ -476,7 +522,7 @@ $('cp').addEventListener('click',async()=>{
  b.textContent=ok?'已复制，发给我就行':'没复制成功，再点一次';
  setTimeout(()=>{b.textContent='复制清单'},2600);
 });
-fix();buildRows();sync();
+fix();buildPre();buildRows();sync();
 }
 </script>
 </body>
