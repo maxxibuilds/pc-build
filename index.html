@@ -69,7 +69,7 @@ h1{font-size:clamp(32px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em;margi
 .warn li.bad::before{background:var(--bad)}
 h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 4px}
 .sub{color:var(--sub);margin:0 0 16px;max-width:84ch}
-.pre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .pc{font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .pc:hover{border-color:var(--sub)}
 .pc:focus-visible,.op:focus-visible,.mode button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
@@ -81,6 +81,7 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin
 .pc .ds{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.45}
 .pill{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--or);border-radius:999px;padding:0 8px;margin-left:6px;line-height:1.5;vertical-align:1px}
 .pill.top{background:var(--ink);color:var(--bg)}
+.pill.y{background:#8a6510;color:#fff}
 .mode{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:3px;margin:4px 0 8px}
 .mode button{font:inherit;font-weight:600;font-size:15px;color:inherit;background:none;border:0;cursor:pointer;padding:8px 16px;border-radius:999px;min-height:40px}
 .mode button.on{background:var(--ink);color:var(--bg)}
@@ -118,19 +119,21 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin
 .cp:focus-visible{outline:2px solid var(--bg);outline-offset:2px}
 .qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qb{font:700 18px/1 Geist,sans-serif;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer}.qb:hover:not(:disabled){border-color:var(--or)}.qb:disabled{opacity:.35;cursor:not-allowed}.qb:focus-visible{outline:2px solid var(--or);outline-offset:2px}.qn{min-width:2ch;text-align:center;font:700 18px Geist,sans-serif}.qt{font-size:13px;color:var(--sub)}.op .p small{font:500 12px Geist,"Noto Sans SC",sans-serif;color:var(--sub)}
 .op .alt{font-size:13px;color:var(--sub)}.op .alt a{color:var(--sub)}
-@media(max-width:980px){.pre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1160px){.pre{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.pre{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.row{grid-template-columns:minmax(0,1fr);gap:8px}.notes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.pre{grid-template-columns:minmax(0,1fr)}.fan{width:44px;height:44px}.fans i{width:36px;height:36px}.fans i:nth-child(3){display:none}.case{padding:10px;gap:8px}.slot{height:92px}}
-@media(max-width:440px){.cpu .fan{display:none}}
+@media(max-width:440px){.cpu .fan,.psu .fan{display:none}}
 @media(prefers-reduced-motion:reduce){.bar .f,.slot{transition:none}}
 </style>
 </head>
 <body>
 <header class="band top"><div class="wrap">
   <h1>ROG 全家桶新电脑</h1>
-  <p class="lead">主板、散热、电源、机箱、显卡全是 <b>ROG</b>。现在推荐 <b>C</b>：Ryzen 9 9950X3D、ROG Crosshair X870E Dark Hero、ROG Strix 水冷、ROG Strix 1200W 电源、ROG Hyperion 机箱、64GB 内存、ROG Astral RTX 5080，$9,560.91，含税约 $10,804。RTX 5090 这个月又涨了一大截，除掉可疑的，最便宜也要约 $11,969，是发售价 $2,899 的四倍，现在买不划算；一定要 5090 就看 B，用 ROG Astral 5090，约 $21,011。CPU、内存、硬盘 ROG 不做，挑的还是最好的。Windows 按你说的算 $5。</p>
-  <p class="meta">价格和库存是 2026 年 12 月 25 日查的。每样零件都比了 Best Buy 加拿大和 Amazon.ca，算的是便宜的那家，另一家的价格写在卡片上；5090 的价来自比价网站 GPUPrix，整机在 Dell 官网。单位加元，税前；税按安省 13% 算。快慢都跟你现在这台比：Ryzen 7 9700X 8 核、32GB 内存、RTX 4070 SUPER、2TB 硬盘。</p>
+  <p class="lead">主板、散热、电源、机箱、显卡全是 <b>ROG</b>。现在推荐 <b>C</b>：Ryzen 9 9950X3D、ROG Crosshair X870E Dark Hero、ROG Strix 水冷、ROG Strix 1200W 电源、ROG Hyperion 机箱、64GB 内存、ROG Astral RTX 5080，$9,560.90，含税约 $10,804。RTX 5090 这个月又涨了一大截，除掉可疑的，最便宜也要约 $11,969，是发售价 $2,899 的四倍，现在买不划算；一定要 5090 就看 B，用 ROG Astral 5090，约 $21,011。CPU 和硬盘 ROG 不做，挑的还是最好的。Windows 按你说的算 $5。</p>
+  <p class="lead" style="margin-top:10px">你发的那套 <b>ROG 20 周年全家桶</b>放在方案 <b>E</b>，按加拿大的标价约 $23,418，含税约 $26,462，显示器、键盘、鼠标都算在里面。主板（带水冷）、显卡、电源、机箱是四件套，现在卖完了，要打电话问补货；内存这边没正式卖，只有 eBay 上有；CPU、硬盘、显示器、键盘、鼠标都有货。</p>
+  <p class="meta">价格和库存是 2026 年 12 月 26 日晚上查的，Dell 整机是 12 月 25 日查的。每样零件都比了 Best Buy 加拿大和 Amazon.ca，算的是便宜的那家，另一家的价格写在卡片上；5090 的价来自比价网站 GPUPrix，整机在 Dell 官网。单位加元，税前；税按安省 13% 算。快慢都跟你现在这台比：Ryzen 7 9700X 8 核、32GB 内存、RTX 4070 SUPER、2TB 硬盘。</p>
 </div></header>
 
 <section class="band"><div class="wrap stage">
@@ -170,7 +173,10 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin
   <div>
     <h3>买之前要知道</h3>
     <ul>
-      <li>价格一天一个样：从 12 月 1 日到 25 日，Dark Hero 主板从 $799.98 涨到 $949.99，9100 Pro 4TB 从 $1,904.99 降到 $1,529.99。你挑好发给我，下单前我再查一遍。</li>
+      <li><b>ROG 20 周年四件套</b>：主板（带水冷）、显卡、电源、机箱一起卖。Canada Computers 标 $15,189.96，每人限一套，现在写着卖完了；Memory Express 原价 $15,129.96，是搜到的，页面没能打开核对。想要就先打电话问这两家补不补货。按这个价买得到的话很划算：单买一张 ROG Astral 5090 就要约 $14,720。</li>
+      <li>视频里那套 16 万人民币约 $34,352。这边按标价配齐，含税约 $26,462。</li>
+      <li>想要装好的：Newegg 加拿大上有一台 Stoneforged 用这套 20 周年四件装的<a href="https://www.newegg.ca/p/N82E16883320022" target="_blank" rel="noopener" style="color:var(--ortx)">整机</a>，9950X3D、64GB、2TB，搜到的标价是 $23,999.99 到 $24,999.99，页面没能打开核对。</li>
+      <li>价格一天一个样：从 12 月 1 日到 26 日，Dark Hero 主板从 $799.98 涨到 $949.99，9100 Pro 4TB 从 $1,904.99 降到 $1,529.99，一天后又涨回 $1,904.95。你挑好发给我，下单前我再查一遍。</li>
       <li>RTX 5090 原价 $2,899，现在最便宜约 $11,969。比价网站 GPUPrix 上过去三个月的中位数是 $6,299，不急的话等一等。</li>
       <li>亚马逊上 $9,299 到 $10,099 的 5090 别买，包括这里之前推荐过的 MSI Ventus：标题写着 MSI、ASUS，品牌和制造商填的却是 BIOISAE、Nopxam 这种没听过的名字，那张 MSI 的卖家还是新开的店，11 月 30 日有买家给 1 星，标题写着“Scammer”（骗子）。</li>
       <li>零件到齐我一步步带你装，第一次大约半天。不想自己装，Canada Computers 门店能代装，大约 $100 到 $200，一般要在他家买零件，先打电话问。</li>
@@ -189,9 +195,10 @@ h2{font-size:clamp(22px,2.6vw,28px);line-height:1.2;letter-spacing:-.01em;margin
   <div class="src">
     <h3>数据从哪来</h3>
     <ul>
-      <li>价格和库存（12 月 25 日）：<a href="https://www.bestbuy.ca/en-ca" target="_blank" rel="noopener">Best Buy 加拿大</a>、<a href="https://www.amazon.ca/" target="_blank" rel="noopener">Amazon.ca</a>、<a href="https://www.dell.com/en-ca/shop/desktop-computers/spd/alienwarearea51aat2265" target="_blank" rel="noopener">Dell 加拿大</a> 的商品页逐个查的。5090 在 Newegg 的价和 Memory Express 的价来自加拿大比价网站 <a href="https://www.gpuprix.com/gpus/geforce-rtx-5090" target="_blank" rel="noopener">GPUPrix</a>，5090 都标了约。</li>
+      <li>价格和库存（12 月 26 日，Dell 是 25 日）：<a href="https://www.bestbuy.ca/en-ca" target="_blank" rel="noopener">Best Buy 加拿大</a>、<a href="https://www.amazon.ca/" target="_blank" rel="noopener">Amazon.ca</a>、<a href="https://www.dell.com/en-ca/shop/desktop-computers/spd/alienwarearea51aat2265" target="_blank" rel="noopener">Dell 加拿大</a> 的商品页逐个查的。5090 在 Newegg 的价和 Memory Express 的价来自加拿大比价网站 <a href="https://www.gpuprix.com/gpus/geforce-rtx-5090" target="_blank" rel="noopener">GPUPrix</a>，5090 都标了约。</li>
       <li>4K 帧数：<a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom's Hardware 显卡天梯</a>（11 月 18 日更新）。CPU：<a href="https://tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-vs-ryzen-9-9950x3d-cpu-faceoff" target="_blank" rel="noopener">9950X3D2 和 9950X3D 对比</a>。主板：<a href="https://www.tomshardware.com/pc-components/motherboards/asus-rog-crosshair-x870e-dark-hero-motherboard-review" target="_blank" rel="noopener">Dark Hero 评测</a>。</li>
       <li>以后的新品：<a href="https://wccftech.com/amd-olympic-ridge-zen-6-ryzen-desktop-cpus-launching-2027/" target="_blank" rel="noopener">Zen 6</a>、<a href="https://www.tomshardware.com/pc-components/cpus/intels-core-ultra-400-nova-lake-launch-schedule-leaks-out-mass-production-in-q4-first-nova-lake-cpus-in-q1-2027" target="_blank" rel="noopener">Nova Lake</a>、<a href="https://www.tomshardware.com/pc-components/gpus/report-claims-nvidia-will-not-be-releasing-any-new-rtx-gaming-gpus-in-2026-rtx-60-series-likely-debuting-in-2028" target="_blank" rel="noopener">NVIDIA 下一代</a>。代装：<a href="https://www.canadacomputers.com/en/services" target="_blank" rel="noopener">Canada Computers 服务页</a>。</li>
+      <li>ROG 20 周年：四件套的价和库存看 <a href="https://www.canadacomputers.com/en/graphics-cards/292006/asus-rog-20th-anniversary-components-limited-edition-gpu-motherboard-aio-psu-chassis.html" target="_blank" rel="noopener">Canada Computers</a>、<a href="https://www.memoryexpress.com/Brand/asus/ASUSROG20thComponents.Offer.aspx" target="_blank" rel="noopener">Memory Express</a>；规格是华硕官网的<a href="https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-edition-20/spec/" target="_blank" rel="noopener">主板</a>、<a href="https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-p32g-edition-20/spec/" target="_blank" rel="noopener">显卡</a>、<a href="https://rog.asus.com/power-supply-units/rog-thor/rog-thor-3000t3-gaming-edition-20/spec/" target="_blank" rel="noopener">电源</a>、<a href="https://rog.asus.com/ca-en/cases/rog-gr20-edition-20/spec/" target="_blank" rel="noopener">机箱</a>页；内存看 <a href="https://videocardz.com/newz/asus-rog-launches-its-first-ddr5-memory-kit-with-48gb-capacity-and-ddr5-6000-cl26-specs" target="_blank" rel="noopener">VideoCardz</a>。汇率用<a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener">加拿大央行</a> 12 月 24 日的：1 美元 1.4339 加元，1 人民币 0.2147 加元。</li>
       <li>多核快多少是按核数估的，装好以后实测为准。</li>
     </ul>
   </div>
@@ -216,29 +223,33 @@ const D={
    x:{cpu:'Ryzen 9 9950X3D',cd:'16 核',cool:'散热：水冷',c:16,tr:1.8,gb:64,sl:SLOT2('32GB'),gpu:'RTX 5090',fps:110.8,gd:'32GB',ssd:'2TB 系统',tb:2,psu:'整机自带',cap:'Zonic 整机，主板是 B850，Best Buy 平台上的第三方卖家。'}},
   {id:'rog',n:'ASUS ROG G700',d:'Core Ultra 9 285K · RTX 5090 · 64GB · 2TB',p:5999.99,dis:1,s:'Best Buy 自营 · 卖完了',lv:'no',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-g700-gaming-pc-rtx-5090-intel-core-ultra-9-285k-64gb-memory-2tb-ssd/19178710',e:'原价最划算的一台，早就卖完了'}]},
  cpu:{h:'CPU',sub:'都是 AMD AM5',o:[
-  {id:'9950x3d2',n:'Ryzen 9 9950X3D2',d:'16 核，两组核心都带 3D 缓存',p:1179.99,s:'Best Buy 自营 · 有货 9 个 · 原价 $1,229.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d2-dual-edition-16-core-5-6ghz-am5-processor/19851788',c:16,tr:1.8,top:1,e:'现在最强的 AM5 CPU。评测里打游戏跟 9950X3D 几乎一样，干活快约 4%；亚马逊现在买不到'},
-  {id:'9950x3d',n:'Ryzen 9 9950X3D',d:'16 核，一组核心带 3D 缓存',p:804.99,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DVZSG8D5',alt:{n:'Best Buy',p:929.99,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d-16-core-am5-processor/19192122'},c:16,tr:1.8,rec:1,e:'多核跟 9950X3D2 差不多，游戏差不到 1%，便宜 $375'},
-  {id:'9850x3d',n:'Ryzen 7 9850X3D',d:'8 核，带 3D 缓存',p:599.98,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0G8JMLXNQ',ul:'去 Amazon 看',alt:{n:'Best Buy',p:644.99,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-7-9850x3d-8-core-5-6ghz-am5-processor/19717479'},c:8,tr:1.1,e:'打游戏最快的之一，但只有 8 核，多核跟现在差不多'}]},
+  {id:'9950x3d2',n:'Ryzen 9 9950X3D2',d:'16 核，两组核心都带 3D 缓存',p:1179.99,s:'Best Buy 自营 · 有货 8 个 · 原价 $1,229.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d2-dual-edition-16-core-5-6ghz-am5-processor/19851788',c:16,tr:1.8,top:1,y20:1,e:'现在最强的 AM5 CPU。评测里打游戏跟 9950X3D 几乎一样，干活快约 4%；亚马逊现在买不到'},
+  {id:'9950x3d',n:'Ryzen 9 9950X3D',d:'16 核，一组核心带 3D 缓存',p:804.98,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DVZSG8D5',alt:{n:'Best Buy',p:804.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-9-9950x3d-16-core-am5-processor/19192122'},c:16,tr:1.8,rec:1,e:'多核跟 9950X3D2 差不多，游戏差不到 1%，便宜 $375'},
+  {id:'9850x3d',n:'Ryzen 7 9850X3D',d:'8 核，带 3D 缓存',p:599.98,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0G8JMLXNQ',ul:'去 Amazon 看',alt:{n:'Best Buy',p:599.98,u:'https://www.bestbuy.ca/en-ca/product/amd-ryzen-7-9850x3d-8-core-5-6ghz-am5-processor/19717479'},c:8,tr:1.1,e:'打游戏最快的之一，但只有 8 核，多核跟现在差不多'}]},
  cool:{h:'CPU 散热',sub:'全是 ROG 的 360 水冷',o:[
-  {id:'ryujin',n:'ROG Ryujin III 360 ARGB Extreme',d:'360 水冷，水泵上带屏幕',p:379.99,s:'Amazon.ca 自营 · 剩 7 个，还在补货',lv:'ok',u:'https://www.amazon.ca/dp/B0DPPBVSNC',ul:'去 Amazon 看',alt:{n:'Best Buy',p:409.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryujin-iii-360-argb-extreme-360mm-cpu-cooling-fan-black/19831852'},rad:360,top:1,e:'ROG 最顶的水冷，只比 Strix 带屏幕的贵 $30'},
-  {id:'ryuo4',n:'ROG Ryuo IV SLC 360 ARGB',d:'360 水冷，带屏幕，水管短一点',p:462.25,s:'Amazon.ca · 第三方 iSanek · 剩 8 个',lv:'lo',u:'https://www.amazon.ca/dp/B0FP48R8QG',ul:'去 Amazon 看',alt:{n:'Best Buy',p:529.19,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryuo-iv-slc-360-argb-all-in-one-cpu-liquid-cooler-with-shortened-tubing-maximizes-a-clean-aesthetic-curved-6-67-inch-amoled-display-supports/20201076'},rad:360,e:'新款，第三方卖得贵'},
+  {id:'e20',set:1,y20:1,n:'ROG Ryujin 360 20 周年版',d:'360 水冷，20 周年主板自带的，铜底同时压 CPU 和供电',p:0,pt:'在四件套里',rad:360,e:'跟主板是一体的，不能换别的水冷'},
+  {id:'ryujin',n:'ROG Ryujin III 360 ARGB Extreme',d:'360 水冷，水泵上带屏幕',p:379.99,s:'Amazon.ca 自营 · 剩 5 个，还在补货',lv:'ok',u:'https://www.amazon.ca/dp/B0DPPBVSNC',ul:'去 Amazon 看',alt:{n:'Best Buy',p:409.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryujin-iii-360-argb-extreme-360mm-cpu-cooling-fan-black/19831852'},rad:360,top:1,e:'ROG 最顶的水冷，只比 Strix 带屏幕的贵 $30'},
+  {id:'ryuo4',n:'ROG Ryuo IV SLC 360 ARGB',d:'360 水冷，带屏幕，水管短一点',p:469.80,s:'Amazon.ca · 第三方 Canada Direct · 只剩 1 个',lv:'lo',u:'https://www.amazon.ca/dp/B0FP48R8QG',ul:'去 Amazon 看',alt:{n:'Best Buy',p:529.19,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-ryuo-iv-slc-360-argb-all-in-one-cpu-liquid-cooler-with-shortened-tubing-maximizes-a-clean-aesthetic-curved-6-67-inch-amoled-display-supports/20201076'},rad:360,e:'新款，第三方卖得贵'},
   {id:'strixlcd',n:'ROG Strix LC III 360 ARGB LCD',d:'360 水冷，带小屏幕',p:349.99,s:'Best Buy 自营 · 有货 18 个',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-lc-iii-360-argb-lcd-360mm-cpu-cooling-fan-black/19862994',alt:{n:'Amazon',p:349.99,u:'https://www.amazon.ca/dp/B0DC1WB2RM'},rad:360,rec:1,e:'压 16 核够用，比 Ryujin 便宜 $30'},
   {id:'strixlc',n:'ROG Strix LC III 360 ARGB',d:'360 水冷，不带屏幕',p:319.99,s:'ASUS 官方店（Best Buy 平台）· 剩 3 个',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-lc-iii-360mm-argb-all-in-one-liquid-cpu-cooler/19182054',alt:{n:'Amazon',p:347.88,u:'https://www.amazon.ca/dp/B0CXLHPZH8'},rad:360,e:'跟上一款一样，少个屏幕。Amazon 页面上有张 $134.24 的券，能勾上的话是 $213.64'}]},
  board:{h:'主板',sub:'全是 ROG 的 X870E，明年 AMD 的新 CPU 也能插',o:[
-  {id:'glacial',n:'ROG Crosshair X870E Glacial',d:'E-ATX 加大板，ROG 最顶级的一块',p:1819.99,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0GKR64NY8',ul:'去 Amazon 看',alt:{n:'Best Buy',p:2191.68,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-crosshair-x870e-glacial-am5-amd-x870e-extended-atx-motherboard/20173165'},big:1,top:1,e:'最贵，比 Dark Hero 贵 $870'},
+  {id:'e20',set:1,y20:1,n:'ROG Crosshair X870E 20 周年版',d:'E-ATX 加大板，9 个 M.2 位，带 360 水冷和两块 6.67 寸屏',p:0,pt:'在四件套里',u:'https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-edition-20/spec/',ul:'看官方规格',e:'Memory Express 也单卖过，标 $4,619.99，是搜到的价，没能打开核对'},
+  {id:'glacial',n:'ROG Crosshair X870E Glacial',d:'E-ATX 加大板，ROG 最顶级的一块',p:1819.99,s:'Amazon.ca 自营 · 剩 10 块',lv:'ok',u:'https://www.amazon.ca/dp/B0GKR64NY8',ul:'去 Amazon 看',alt:{n:'Best Buy',p:2191.68,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-crosshair-x870e-glacial-am5-amd-x870e-extended-atx-motherboard/20173165'},big:1,top:1,e:'最贵，比 Dark Hero 贵 $870'},
   {id:'apex',n:'ROG Crosshair X870E Apex',d:'ATX，超频专用，只有 2 个内存槽',p:1216.44,s:'Amazon.ca 自营 · 剩 2 块',lv:'lo',u:'https://www.amazon.ca/dp/B0F25LTGBN',ul:'去 Amazon 看',alt:{n:'Best Buy',p:1237.68,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-crosshair-x870e-apex-amd-x870e-am5-atx-motherboard-advanced-ai-pc-ready-1822-stages-ddr5-rog-memory-fan-rog-dimm-2-card-wi-fi-7-5g-lan-3x-m-2-pcie-5-0-usb4/20173154'},e:'内存超频最强；以后加不了内存条'},
   {id:'hero',n:'ROG Crosshair X870E Hero',d:'ATX，ROG 的旗舰',p:839.99,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DDZSP2BG',alt:{n:'Best Buy',p:839.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-crosshair-x870e-hero-wi-fi-7-am5-ddr5-motherboard-for-amd-ryzen-9000-series-cpus/18470420'},e:'供电强、接口多；Dark Hero 是它的新改版'},
-  {id:'darkhero',n:'ROG Crosshair X870E Dark Hero',d:'ATX，Hero 的新改版，黑色',p:949.99,s:'Amazon.ca 自营 · 剩 3 块 · Best Buy 卖完了',lv:'lo',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0GKR5WNWB',rec:1,e:'Tom\'s Hardware 编辑推荐；比 Hero 新，贵 $110'},
-  {id:'strixe',n:'ROG Strix X870E-E Gaming WiFi',d:'ATX，ROG Strix 系列',p:629.99,s:'Best Buy 自营 · 有货 109 块',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-x870e-e-gaming-wi-fi-7-am5-ddr5-motherboard/18470423',alt:{n:'Amazon',p:629.97,u:'https://www.amazon.ca/dp/B0DDZNZF76'},e:'评测里最常被推荐的 X870E，比 Dark Hero 便宜 $320'}]},
+  {id:'darkhero',n:'ROG Crosshair X870E Dark Hero',d:'ATX，Hero 的新改版，黑色',p:949.99,s:'Amazon.ca 自营 · 2 到 3 天发货 · Best Buy 卖完了',lv:'lo',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0GKR5WNWB',rec:1,e:'Tom\'s Hardware 编辑推荐；比 Hero 新，贵 $110'},
+  {id:'strixe',n:'ROG Strix X870E-E Gaming WiFi',d:'ATX，ROG Strix 系列',p:629.99,s:'Best Buy 自营 · 有货 105 块',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-x870e-e-gaming-wi-fi-7-am5-ddr5-motherboard/18470423',alt:{n:'Amazon',p:629.97,u:'https://www.amazon.ca/dp/B0DDZNZF76'},e:'评测里最常被推荐的 X870E，比 Dark Hero 便宜 $320'}]},
  ram:{h:'内存',sub:'两条一套最稳：64GB 是 2 条 32GB，48GB 是 2 条 24GB。AMD 这代最合适 DDR5-6000 左右',o:[
-  {id:'c64',n:'Corsair Vengeance 64GB',d:'2 条 32GB · DDR5-6000 CL30',p:1850.99,s:'Best Buy 自营 · 剩 3 套',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/corsair-vengeance-64gb-2-x-32gb-ddr5-6000mhz-desktop-memory-cmk64gx5m2b6000z30/19263147',gb:64,rec:1,e:'64GB 干什么都够用'},
+  {id:'e20',y20:1,n:'ROG DDR5 RGB 20 周年版 48GB',d:'2 条 24GB · DDR5-6000 CL26，在 ROG 主板上能一键跑到 8000',p:2588,ap:1,s:'加拿大、美国都没正式卖 · eBay 卖家 US$1,805 起',lv:'no',u:'https://www.ebay.ca/sch/i.html?_nkw=rog+arcana+ddr5+edition+20',ul:'去 eBay 看',gb:48,e:'国内叫幻刃，首发价 ¥5,999，约 $1,288。换成 64GB 的 Corsair 省约 $737，还多 16GB'},
+  {id:'c64',n:'Corsair Vengeance 64GB',d:'2 条 32GB · DDR5-6000 CL30',p:1850.99,s:'Best Buy 自营 · 剩 6 套',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/corsair-vengeance-64gb-2-x-32gb-ddr5-6000mhz-desktop-memory-cmk64gx5m2b6000z30/19263147',gb:64,rec:1,e:'64GB 干什么都够用'},
   {id:'crs64',n:'Corsair Vengeance RS 64GB',d:'2 条 32GB · DDR5-6000 CL40 · 白色',p:1389.99,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0HRFSZVX7',ul:'去 Amazon 看',gb:64,e:'同样 64GB，延迟高一点，比上面那套便宜 $461；带灯的灰色版 $1,399.99'},
-  {id:'gs64',n:'G.Skill Flare X5 64GB',d:'2 条 32GB · DDR5-6000 CL30，AMD 专用',p:1833.99,s:'Newegg Canada（Best Buy 平台）· 有货 36 套',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/g-skill-flare-x5-64gb-2-x-32gb-ddr5-6000mt-s-memory-kit-cl30-amd-expo-matte-black/19832250',gb:64,e:'跟 Corsair 同一档，专门为 AMD 调过'},
+  {id:'gs64',n:'G.Skill Flare X5 64GB',d:'2 条 32GB · DDR5-6000 CL30，AMD 专用',p:1833.99,s:'Newegg Canada（Best Buy 平台）· 有货 33 套',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/g-skill-flare-x5-64gb-2-x-32gb-ddr5-6000mt-s-memory-kit-cl30-amd-expo-matte-black/19832250',gb:64,e:'跟 Corsair 同一档，专门为 AMD 调过'},
   {id:'k64',n:'Kingston Fury Beast 64GB',d:'2 条 32GB · DDR5-6000 CL30 · 白色',p:1649.99,s:'第三方 North Deals（Best Buy 平台）· 剩 3 套',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/kingston-fury-beast-white-64gb-6000mt-s-ddr5-cl30-dimm-kit-of-2-desktop-gaming-memory-kf560c30bwek2-64/20284338',gb:64,e:'CL30 的 64GB 里最便宜'},
   {id:'tz48',n:'G.Skill Trident Z5 Neo 48GB',d:'2 条 24GB · DDR5-6000 CL26，AMD 专用',p:1803.17,s:'Amazon.ca · 亚马逊美国发货，剩 6 套',lv:'lo',u:'https://www.amazon.ca/dp/B0F1X4BC4L',ul:'去 Amazon 看',gb:48,e:'延迟最低的一套，但跟 64GB 差不多贵，还少 16GB'},
-  {id:'tc48',n:'TeamGroup T-Create Expert 48GB',d:'2 条 24GB · DDR5-6400 CL32',p:1396.49,s:'Amazon.ca · TeamGroup 官方店 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0CQP3ZGNM',ul:'去 Amazon 看',gb:48,e:'延迟低一点，但跟 64GB 的 Vengeance RS 一个价'},
+  {id:'tc48',n:'TeamGroup T-Create Expert 48GB',d:'2 条 24GB · DDR5-6400 CL32',p:1395.54,s:'Amazon.ca · TeamGroup 官方店 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0CQP3ZGNM',ul:'去 Amazon 看',gb:48,e:'延迟低一点，但跟 64GB 的 Vengeance RS 一个价'},
   {id:'k128',n:'Kingston Fury Beast 128GB',d:'4 条 32GB · DDR5-5600 CL40',p:5389.97,s:'第三方 Simple Boutique · 剩 2 套',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/kingston-128gb-4x32gb-ddr5-5600mt-s-cl40-fury-beast-black-xmp-kf556c40bbk4-128/17118827',gb:128,e:'插满 4 条，速度降到 5600，比 64GB 贵 $3,539'}]},
  gpu:{h:'显卡',sub:'5090 这个月又涨了一大截，几张之间快慢差不到 3%。亚马逊上 $9,299 到 $10,099 的 5090 别买，原因看下面的说明。4K 帧数是 Tom\'s Hardware 测的 11 个游戏平均，最高画质，不开 DLSS',o:[
+  {id:'e20',set:1,y20:1,n:'ROG Astral RTX 5090 20 周年版',d:'32GB · 风冷，卡长 36 厘米、占 4.7 槽，侧面一块 6.67 寸屏',p:15189.96,pu:'四件套一起的价',s:'四件套一起的价 · Canada Computers 卖完了 · 每人限一套',lv:'no',u:'https://www.canadacomputers.com/en/graphics-cards/292006/asus-rog-20th-anniversary-components-limited-edition-gpu-motherboard-aio-psu-chassis.html',ul:'去 Canada Computers 看',u2:'https://www.memoryexpress.com/Brand/asus/ASUSROG20thComponents.Offer.aspx',l2:'去 Memory Express 看',fps:110.8,w:1200,e:'主板带水冷、显卡、电源、机箱都在这个价里。单买一张 ROG Astral 5090 就要约 $14,720，按这个价买得到的话很划算'},
   {id:'astral90',n:'ROG Astral RTX 5090',d:'32GB · 风冷，卡长 36 厘米',p:14720,s:'Newegg · 比价网站显示有货',lv:'lo',ul:'去 Newegg 看',ap:1,u:'https://www.newegg.ca/asus-rog-astral-rog-astral-rtx5090-o32g-gaming-geforce-rtx-5090-32gb-graphics-card-triple-fans/p/N82E16814126751',fps:110.8,w:1000,e:'ROG 自己的 5090，有货了但很贵；Best Buy、Memory Express 还是缺货'},
   {id:'liq',n:'MSI RTX 5090 Suprim Liquid SOC',d:'32GB · 一体水冷',p:13557,ap:1,s:'Newegg · 比价网站显示有货',lv:'lo',u:'https://www.newegg.ca/msi-rtx-5090-32g-suprim-liquid-soc-geforce-rtx-5090-32gb-graphics-card-liquid-cooler/p/N82E16814137916',ul:'去 Newegg 看',fps:110.8,w:1000,liq:1,top:1,e:'最安静、温度最低的 5090；自带一个 360 水冷排'},
   {id:'wf',n:'Gigabyte AORUS RTX 5090 Xtreme Waterforce',d:'32GB · 一体水冷',p:15999,ap:1,s:'Newegg · 比价网站显示有货',lv:'lo',u:'https://www.newegg.ca/gigabyte-gv-n5090aorusx-w-32gd-geforce-rtx-5090-32gb-graphics-card/p/N82E16814932763',ul:'去 Newegg 看',fps:110.8,w:1000,liq:1,e:'也是水冷版，自带一个 360 水冷排'},
@@ -248,32 +259,55 @@ const D={
   {id:'zotac90',n:'ZOTAC RTX 5090 Solid OC 白色',d:'32GB · 风冷，卡长 33 厘米',p:11969,ap:1,s:'Newegg · 比价网站显示有货',lv:'lo',u:'https://www.newegg.ca/zotac-gaming-geforce-rtx-5090-solid-oc-white-edition-32gb-graphics-card-triple-fans/p/N82E16814500615',ul:'去 Newegg 看',fps:110.8,w:1000,e:'除掉可疑的，现在最便宜的 5090'},
   {id:'astral80',n:'ROG Astral RTX 5080',d:'16GB · 风冷，卡长 36 厘米',p:3269.99,s:'Amazon.ca 自营 · 有货',lv:'ok',alt:{n:'Memory Express',p:3270,u:'https://www.memoryexpress.com/Products/MX00132361'},rec:1,u:'https://www.amazon.ca/dp/B0DQSD7YQC',ul:'去 Amazon 看',fps:77.4,w:850,e:'亚马逊自己卖的，价格还算正常；4K 约 77 帧，是 5090 的七成'}]},
  disk:{h:'硬盘',sub:'可以多选，每种能选几块，最多 4 块；第一块装系统。PCIe 5.0 最快，PCIe 4.0 放数据够用',multi:1,o:[
-  {id:'s2',n:'Samsung 9100 Pro 2TB',sn:'9100 Pro',d:'PCIe 5.0 · 不带散热片，用主板自带的',p:599.99,s:'Best Buy 自营 · 有货 95 个 · 原价 $924.99',lv:'ok',alt:{n:'Amazon',p:599.99,u:'https://www.amazon.ca/dp/B0DX2DPJZ5'},u:'https://www.bestbuy.ca/en-ca/product/samsung-9100-pro-2tb-nvme-pci-e-internal-solid-state-drive-mz-vap2t0b-am-black/19195895',tb:2,rec:1,e:'最快的一档，装系统和游戏'},
+  {id:'s2',n:'Samsung 9100 Pro 2TB',sn:'9100 Pro',d:'PCIe 5.0 · 不带散热片，用主板自带的',p:599.99,s:'Best Buy 自营 · 有货 65 个 · 原价 $924.99',lv:'ok',alt:{n:'Amazon',p:599.99,u:'https://www.amazon.ca/dp/B0DX2DPJZ5'},u:'https://www.bestbuy.ca/en-ca/product/samsung-9100-pro-2tb-nvme-pci-e-internal-solid-state-drive-mz-vap2t0b-am-black/19195895',tb:2,rec:1,e:'最快的一档，装系统和游戏'},
   {id:'sn8100',n:'WD_BLACK SN8100 2TB',sn:'SN8100',d:'PCIe 5.0 · 带散热片',p:779.99,s:'第三方 SellerKing（Best Buy 平台）· 剩 3 个',lv:'lo',alt:{n:'Amazon',p:815.99,u:'https://www.amazon.ca/dp/B0F3H14JQG'},u:'https://www.bestbuy.ca/en-ca/product/wd-black-sn8100-2tb-nvme-ssd-with-heatsink-pcie-5-0x4-m-2-2280-up-to-14-900mb-s-read-speed-up-to-11-000mb-s-write-speed-ai-apps-gaming-and-video-editing-wds200t1xhm/19813823',tb:2,e:'跟 9100 Pro 同一档，现在贵 $180'},
-  {id:'s4',n:'Samsung 9100 Pro 4TB',sn:'9100 Pro',d:'PCIe 5.0 · 带散热片',p:1529.99,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0DX2FK3HX',ul:'去 Amazon 看',alt:{n:'Best Buy',p:1904.95,u:'https://www.bestbuy.ca/en-ca/product/samsung-9100-pro-4tb-nvme-pci-e-internal-hard-drive-with-heatsink-mz-vap4t0cw/19195629'},tb:4,top:1,e:'最快的一档，4TB 一块全放下'},
-  {id:'t705',n:'Crucial T705 4TB',sn:'T705',d:'PCIe 5.0 · 带散热片',p:1436.68,s:'第三方 OneDealOutlet（Best Buy 平台）· 剩 4 个',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/new-2024-crucial-t705-4tb-pcie-gen5-nvme-m-2-ssd-with-heatsink-up-to-14-100-mb-s-game-ready-internal-solid-state-drive-pc-1mo-adobe-cc-ct4000t705ssd5/18387770',tb:4,e:'同样是 PCIe 5.0 4TB，比 Samsung 便宜 $93'},
-  {id:'g50',n:'Team T-Force G50 4TB',sn:'G50',d:'PCIe 4.0',p:804.99,s:'Newegg Canada（Best Buy 平台）· 有货 31 个',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/team-group-t-force-g50-m-2-2280-4tb-pcie-4-0-x4-with-nvme-1-4-tlc-internal-solid-state-drive-ssd/20201225',tb:4,rec:1,e:'放数据速度够用，4TB 里最便宜'},
-  {id:'p990_2',n:'Samsung 990 Pro 2TB',sn:'990 Pro',d:'PCIe 4.0',p:599.99,s:'Best Buy 自营 · 有货 155 个',lv:'ok',alt:{n:'Amazon',p:599.99,u:'https://www.amazon.ca/dp/B0BHJJ9Y77'},u:'https://www.bestbuy.ca/en-ca/product/samsung-990-pro-2tb-nvme-pci-e-internal-solid-state-drive-mz-v9p2t0b-am-english/16624805',tb:2,e:'PCIe 4.0 里最快的之一；放数据可以选 2 块'},
-  {id:'p990',n:'Samsung 990 Pro 4TB',sn:'990 Pro',d:'PCIe 4.0 · 不带散热片，用主板自带的',p:1199.99,s:'Amazon.ca 自营 · 有货',lv:'ok',alt:{n:'Best Buy',l:'带散热片的',p:1484.99,u:'https://www.bestbuy.ca/en-ca/product/samsung-990-pro-w-heatsink-ssd-4tb-pciegen4-nvme-m-2internal-solidstate-harddrive-mz-v9p4t0cw/19867842'},ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0CHGT1KFJ',tb:4,e:'PCIe 4.0 里最快的，比 G50 贵 $395'}]},
+  {id:'s4',n:'Samsung 9100 Pro 4TB',sn:'9100 Pro',d:'PCIe 5.0 · 带散热片',p:1904.95,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0DX2FK3HX',ul:'去 Amazon 看',alt:{n:'Best Buy',p:1904.95,u:'https://www.bestbuy.ca/en-ca/product/samsung-9100-pro-4tb-nvme-pci-e-internal-hard-drive-with-heatsink-mz-vap4t0cw/19195629'},tb:4,top:1,y20:1,e:'最快的一档，4TB 一块全放下。12 月 25 日只卖 $1,529.99，26 日涨回来了，不急可以等下次降价'},
+  {id:'t705',n:'Crucial T705 4TB',sn:'T705',d:'PCIe 5.0 · 带散热片',p:1436.68,s:'第三方 OneDealOutlet（Best Buy 平台）· 剩 4 个',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/new-2024-crucial-t705-4tb-pcie-gen5-nvme-m-2-ssd-with-heatsink-up-to-14-100-mb-s-game-ready-internal-solid-state-drive-pc-1mo-adobe-cc-ct4000t705ssd5/18387770',tb:4,e:'同样是 PCIe 5.0 4TB，比 Samsung 便宜 $468'},
+  {id:'g50',n:'Team T-Force G50 4TB',sn:'G50',d:'PCIe 4.0',p:804.99,s:'Newegg Canada（Best Buy 平台）· 有货 30 个',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/team-group-t-force-g50-m-2-2280-4tb-pcie-4-0-x4-with-nvme-1-4-tlc-internal-solid-state-drive-ssd/20201225',tb:4,rec:1,e:'放数据速度够用，4TB 里最便宜'},
+  {id:'p990_2',n:'Samsung 990 Pro 2TB',sn:'990 Pro',d:'PCIe 4.0',p:599.99,s:'Best Buy 自营 · 有货 137 个',lv:'ok',alt:{n:'Amazon',p:599.99,u:'https://www.amazon.ca/dp/B0BHJJ9Y77'},u:'https://www.bestbuy.ca/en-ca/product/samsung-990-pro-2tb-nvme-pci-e-internal-solid-state-drive-mz-v9p2t0b-am-english/16624805',tb:2,e:'PCIe 4.0 里最快的之一；放数据可以选 2 块'},
+  {id:'p990',n:'Samsung 990 Pro 4TB',sn:'990 Pro',d:'PCIe 4.0 · 不带散热片，用主板自带的',p:1199.99,s:'Amazon.ca · 第三方 BetaBuy，亚马逊发货 · 有货',lv:'lo',alt:{n:'Best Buy',l:'带散热片的',p:1484.99,u:'https://www.bestbuy.ca/en-ca/product/samsung-990-pro-w-heatsink-ssd-4tb-pciegen4-nvme-m-2internal-solidstate-harddrive-mz-v9p4t0cw/19867842'},ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0CHGT1KFJ',tb:4,e:'PCIe 4.0 里最快的，比 G50 贵 $395'}]},
  psu:{h:'电源',sub:'全是 ROG 的，都是 1200W 以上',o:[
+  {id:'e20',set:1,y20:1,n:'ROG Thor 3000W 钛金 20 周年版',d:'钛金 · 3000W，带小屏显示功耗',p:0,pt:'在四件套里',w:1600,wl:'3000W',u:'https://rog.asus.com/power-supply-units/rog-thor/rog-thor-3000t3-gaming-edition-20/spec/',ul:'看官方规格',e:'3000W 要接 240V 的插座，普通 120V 插座只能出 1600W，带这套够用'},
   {id:'thor1600',n:'ROG Thor 1600W Titanium III EVO',d:'钛金 · 1600W，带小屏显示功耗',p:1049.99,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0HPM9DZ76',ul:'去 Amazon 看',w:1600,top:1,e:'ROG 最顶的电源，新款'},
   {id:'thor1200',n:'ROG Thor 1200W Platinum III',d:'白金 · 1200W，带小屏显示功耗',p:825.11,s:'Amazon.ca · 亚马逊美国发货 · 有货',lv:'lo',alt:{n:'Best Buy',p:870.68,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-thor-1200w-platinum-iii-psu-80-plus-platinum-certified-atx-3-1-gan-mosfet-gpu-first-intelligent-voltage-stabilizer-magnetic-oled-display/19875830'},ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0HN3Y953V',w:1200,e:'新款 Thor，带屏幕'},
   {id:'strix1200',n:'ROG Strix 1200W Platinum',d:'白金 · 1200W',p:329.99,s:'Amazon.ca 自营 · 有货',lv:'ok',ul:'去 Amazon 看',u:'https://www.amazon.ca/dp/B0DJ1SW3S1',alt:{n:'Best Buy',p:329.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-1200w-platinum/19721702'},w:1200,rec:1,e:'配 5080、5090 都很稳，便宜一大截'}]},
  case:{h:'机箱',sub:'全是 ROG 的，都放得下 5090 和 360 水冷',o:[
+  {id:'e20',set:1,y20:1,n:'ROG GR20 20 周年版',d:'敞开式铝架，没有侧板，51 × 47 × 28.5 厘米',p:0,pt:'在四件套里',r420:0,u:'https://rog.asus.com/ca-en/cases/rog-gr20-edition-20/spec/',ul:'看官方规格',e:'零件全露在外面，好看，也更容易落灰'},
   {id:'hyperion',n:'ROG Hyperion GR701',d:'全塔，黑色，玻璃侧板',p:594.99,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0BW21WZNG',ul:'去 Amazon 看',alt:{n:'Best Buy',l:'BTF 版',p:719.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-hyperion-gr701-btf-edition-full-tower-atx-case/19182053'},r420:1,top:1,rec:1,e:'ROG 最大的机箱，5090 和两个水冷排都放得下'},
   {id:'hyperionw',n:'ROG Hyperion GR701 白色',d:'全塔，白色',p:699.99,s:'ASUS 官方店（Best Buy 平台）· 剩 4 个',lv:'lo',u:'https://www.bestbuy.ca/en-ca/product/rog-hyperion-gr701-white/19216187',r420:1,e:'同一款，白色，比黑色贵 $105'},
   {id:'helios2',n:'ROG Strix Helios II',d:'中塔，两面玻璃',p:488.17,s:'Amazon.ca 自营 · 有货',lv:'ok',u:'https://www.amazon.ca/dp/B0FW3DTJ1K',ul:'去 Amazon 看',alt:{n:'Best Buy',p:519.99,u:'https://www.bestbuy.ca/en-ca/product/asus-rog-strix-helios-ii-eatx-mid-tower-case-dual-tempered-glass-panels-supports-gpus-up-to-450mm-aluminum-frame-420mm-radiator-support-black/19871939'},r420:0,e:'小一号，便宜 $107。Amazon 页面上有张 $63.53 的券，能勾上的话是 $424.64'}]},
  os:{h:'系统',sub:'按你说的算 $5',o:[
-  {id:'pro',n:'Windows 11',d:'你自己买 key',p:5,lv:'ok'}]}
-};;
+  {id:'pro',n:'Windows 11',d:'你自己买 key',p:5,lv:'ok'}]},
+ mon:{h:'显示器',sub:'不算主机，要买再选',o:[
+  {id:'none',n:'不买',d:'用现在的两台',p:0},
+  {id:'e20',y20:1,n:'ROG Swift PG27AQWP-G 20 周年版',d:'26.5 寸 OLED · 2560 × 1440 · 540Hz',p:1499.99,s:'Best Buy 自营 · 有货 25 台 · 原价 $1,699.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-swift-edition-20-27-1440p-qhd-oled-gaming-monitor-pg27aqwp-g-g-sync-freesync-0-02ms-gtg-540hz-hdr/19909355',alt:{n:'Amazon',p:1499.99,u:'https://www.amazon.ca/dp/B0H3Z2PZNF'},e:'截图里的 PG27AQWP-GR 是国内的型号'},
+  {id:'std',n:'ROG Swift PG27AQWP-W',d:'26.5 寸 OLED · 2560 × 1440 · 540Hz',p:1299.99,s:'Best Buy 自营 · 有货 46 台 · 原价 $1,399.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-swift-27-1440p-qhd-oled-gaming-monitor-pg27aqwp-w-0-02ms-gtg-540hz-displayhdr-500/19663381',e:'普通版，屏幕参数跟 20 周年版一样，便宜 $200'}]},
+ kb:{h:'键盘',sub:'不算主机，要买再选',o:[
+  {id:'none',n:'不买',d:'用现在的',p:0},
+  {id:'e20',y20:1,n:'ROG Azoth Extreme 20 周年版',d:'75% 无线机械键盘，国内叫夜魔 Extreme',p:749.99,s:'Best Buy 自营 · 有货 228 把 · 原价 $839.99',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-azoth-extreme-20th-anniversary-edition-gaming-keyboard-black/19911629',alt:{n:'Amazon',p:749.99,u:'https://www.amazon.ca/dp/B0H5FPN4WC'}},
+  {id:'std',n:'ROG Azoth Extreme',d:'75% 无线机械键盘',p:449.98,s:'Best Buy 自营 · 有货 71 把 · 原价 $599.98',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-azoth-extreme-bluetooth-gaming-keyboard/17943968',e:'同系列的普通版，便宜 $300'}]},
+ ms:{h:'鼠标',sub:'不算主机，要买再选',o:[
+  {id:'none',n:'不买',d:'用现在的',p:0},
+  {id:'e20',y20:1,n:'ROG Harpe II Extreme 20 周年版',d:'无线鼠标 · 65000 DPI，国内叫龙鳞2 Extreme',p:299.93,s:'Best Buy 自营 · 有货 164 个 · 原价 $379.93',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-harpe-ii-extreme-20th-anniversary-edition-65000-dpi-wireless-gaming-mouse/19911628',alt:{n:'Canada Computers',l:'门店自提',p:249.99,u:'https://www.canadacomputers.com/en/gaming-mice/290563/asus-p725-rog-harpe-ii-extreme-edition-20-20th-anniversary-p725-rog-harpe-ii-extreme-edition-20.html'},e:'Amazon 自营也是 $299.93'},
+  {id:'std',n:'ROG Harpe II Ace',d:'无线鼠标 · 42000 DPI',p:159.98,s:'Best Buy 自营 · 有货 39 个 · 原价 $239.98',lv:'ok',u:'https://www.bestbuy.ca/en-ca/product/asus-rog-harpe-ii-ace-42000dpi-wireless-gaming-mouse-black/19814142',e:'同系列的普通款，便宜约 $140'}]}
+};
 D.diskx={h:'加硬盘',sub:'整机自带 2TB，还能再加几块，最多 3 块',multi:1,o:D.disk.o};
-const ROWS={diy:['cpu','cool','board','ram','gpu','disk','psu','case','os'],pb:['pb','diskx']};
+const ROWS={diy:['cpu','cool','board','ram','gpu','disk','psu','case','os','mon','kb','ms'],pb:['pb','diskx']};
 const PRE=[
- {k:'A',n:'ROG 全部最顶',m:'diy',top:1,s:{cpu:'9950x3d2',cool:'ryujin',board:'glacial',ram:'c64',gpu:'astral90',disk:{s4:1},psu:'thor1600',case:'hyperion',os:'pro'},d:'Glacial 主板、Ryujin 水冷、Thor 1600W、ROG Astral 5090。比 B 贵约 $2,120，用起来跟 B 差不多，游戏只快几个百分点'},
- {k:'B',n:'ROG 全家桶 + 5090',m:'diy',s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral90',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro'},d:'C 换成 ROG Astral 5090，贵约 $11,450。4K 约 111 帧（5080 是 77 帧）'},
- {k:'C',n:'ROG 全家桶 + 5080',m:'diy',rec:1,s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral80',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro'},d:'主板、散热、电源、机箱、显卡全是 ROG，每样都能在 Amazon 或 Best Buy 买到。4K 约 77 帧，是 5090 的七成'},
- {k:'D',n:'Alienware 整机',m:'pb',s:{pb:'aw',diskx:{}},d:'不是 ROG。9950X3D2 加 5090，特价没了，比 B 便宜约 $2,361；硬盘只有 2TB，电源和主板是 Dell 专用的'}
+ {k:'A',n:'ROG 全部最顶',m:'diy',top:1,s:{cpu:'9950x3d2',cool:'ryujin',board:'glacial',ram:'c64',gpu:'astral90',disk:{s4:1},psu:'thor1600',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'Glacial 主板、Ryujin 水冷、Thor 1600W、ROG Astral 5090。比 B 贵约 $2,495，用起来跟 B 差不多，游戏只快几个百分点'},
+ {k:'B',n:'ROG 全家桶 + 5090',m:'diy',s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral90',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'C 换成 ROG Astral 5090，贵约 $11,450。4K 约 111 帧（5080 是 77 帧）'},
+ {k:'C',n:'ROG 全家桶 + 5080',m:'diy',rec:1,s:{cpu:'9950x3d',cool:'strixlcd',board:'darkhero',ram:'c64',gpu:'astral80',disk:{s2:1,g50:1},psu:'strix1200',case:'hyperion',os:'pro',mon:'none',kb:'none',ms:'none'},d:'主板、散热、电源、机箱、显卡全是 ROG，每样都能在 Amazon 或 Best Buy 买到。4K 约 77 帧，是 5090 的七成'},
+ {k:'D',n:'Alienware 整机',m:'pb',s:{pb:'aw',diskx:{}},d:'不是 ROG。9950X3D2 加 5090，特价没了，比 B 便宜约 $2,361；硬盘只有 2TB，电源和主板是 Dell 专用的'},
+ {k:'E',n:'ROG 20 周年全家桶',m:'diy',tag:'你发的',s:{cpu:'9950x3d2',cool:'e20',board:'e20',ram:'e20',gpu:'e20',disk:{s4:1},psu:'e20',case:'e20',os:'pro',mon:'e20',kb:'e20',ms:'e20'},d:'截图里那一套，一件没少。四件套卖完了，内存这边没正式卖，剩下的都有货；不算显示器、键盘、鼠标约 $20,868'}
 ];
+// 四件套一起卖：选中一样，另外几样跟着选；换掉一样，另外几样换回单卖的推荐款
+const SETR=['board','cool','gpu','psu','case'],recOf=r=>D[r].o.find(o=>o.rec&&!o.dis).id;
+function link(r,id){
+ if(!SETR.includes(r))return;
+ if(id==='e20'){for(const k of SETR)st.s[k]='e20'}
+ else for(const k of SETR)if(k!==r&&st.s[k]==='e20')st.s[k]=recOf(k);
+}
+const PER=['mon','kb','ms'],perSum=()=>PER.reduce((a,r)=>a+(get(r).p||0),0);
 const AWP=18649.99;
 const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const fp=o=>o.ap?'约 $'+Math.round(o.p).toLocaleString('en-US'):fmt(o.p);
@@ -289,6 +323,7 @@ const get=r=>D[r].o.find(o=>o.id===st.s[r])||D[r].o[0];
 const dkey=()=>st.m==='pb'?'diskx':'disk';
 const disks=()=>{const q=st.s[dkey()]||{};return D.disk.o.filter(o=>q[o.id]>0).map(o=>[o,q[o.id]])};
 function fix(){
+ const ns=SETR.filter(k=>st.s[k]==='e20').length;if(ns&&ns<SETR.length)for(const k of SETR)if(st.s[k]==='e20')st.s[k]=recOf(k);
  for(const r of Object.keys(D)){
   const R=D[r];
   if(R.multi){
@@ -310,8 +345,8 @@ function totals(m,s){
  return {t,ap};
 }
 function optHTML(r,o){
- const R=D[r],pill=(o.top?'<span class="pill top">最强</span>':'')+(o.rec?'<span class="pill">推荐</span>':'');
- const price=o.dis?'卖完了':o.p?fp(o):'不花钱';
+ const R=D[r],pill=(o.top?'<span class="pill top">最强</span>':'')+(o.rec?'<span class="pill">推荐</span>':'')+(o.y20?'<span class="pill y">你发的</span>':'');
+ const price=o.dis?'卖完了':o.pt||(o.p?fp(o):'不花钱');
  const links=(o.u||o.u2)?'<div class="lk">'+(o.u?'<a href="'+o.u+'" target="_blank" rel="noopener">'+(o.ul||'去 Best Buy 看')+'</a>':'')+(o.u2?'<a href="'+o.u2+'" target="_blank" rel="noopener">'+o.l2+'</a>':'')+'</div>':'';
  const head='<div class="t"><span class="n">'+o.n+pill+'</span><span class="p">'+price+(R.multi?'<small> 一块</small>':'')+'</span></div>'+(o.d?'<div class="d">'+o.d+'</div>':'')+(o.s?'<div class="s '+(o.lv||'ok')+'">'+o.s+'</div>':'')+(o.alt?'<div class="alt">'+o.alt.n+' 卖'+(o.alt.l?' '+o.alt.l:'')+' '+fmt(o.alt.p)+(Math.abs(o.alt.p-o.p)<1?'，一样价':o.alt.p>o.p?'，贵 '+fmt(o.alt.p-o.p):'，便宜 '+fmt(o.p-o.alt.p))+' <a href="'+o.alt.u+'" target="_blank" rel="noopener">去看</a></div>':'')+(o.e?'<div class="e">'+o.e+'</div>':'');
  if(R.multi)return '<div class="op" role="group" aria-label="'+o.n+'" data-r="'+r+'" data-id="'+o.id+'">'+head+
@@ -328,7 +363,7 @@ function buildRows(){
 }
 function buildPre(){
  $('pre').innerHTML=PRE.map((p,i)=>{const {t,ap}=totals(p.m,Object.assign({},st.s,p.s));
-  return '<button type="button" class="pc" data-i="'+i+'"><span class="nm"><i>'+p.k+'</i>'+p.n+(p.top?'<span class="pill top">最强</span>':'')+(p.rec?'<span class="pill">推荐</span>':'')+'</span><span class="pr">'+money(t,ap)+'</span><span class="tx">含税约 '+fmt(t*1.13)+'</span><span class="ds">'+p.d+'</span></button>'}).join('');
+  return '<button type="button" class="pc" data-i="'+i+'"><span class="nm"><i>'+p.k+'</i>'+p.n+(p.top?'<span class="pill top">最强</span>':'')+(p.rec?'<span class="pill">推荐</span>':'')+(p.tag?'<span class="pill y">'+p.tag+'</span>':'')+'</span><span class="pr">'+money(t,ap)+'</span><span class="tx">含税约 '+fmt(t*1.13)+'</span><span class="ds">'+p.d+'</span></button>'}).join('');
 }
 function slot(el,txt,on){el.textContent=txt;el.classList.toggle('on',on)}
 function spec(){
@@ -337,8 +372,8 @@ function spec(){
  if(st.m==='pb'){const x=get('pb').x;return Object.assign({},x,{tb:x.tb+dtb,m2:[x.ssd].concat(L),pr:{ssdP:dp?'加 '+fmt(dp):''}})}
  const cpu=get('cpu'),cool=get('cool'),ram=get('ram'),gpu=get('gpu'),psu=get('psu'),bd=get('board'),cs=get('case'),os=get('os');
  if(L.length)L[0]+=' 系统';
- return {cpu:cpu.n,cd:cpu.c+' 核',cool:'散热：'+cool.n+' '+fmt(cool.p),c:cpu.c,tr:cpu.tr,gb:ram.gb,sl:ram.gb===128?['32GB','32GB','32GB','32GB']:SLOT2((ram.gb/2)+'GB'),gpu:gpu.n.replace(/^(MSI|PNY|Gigabyte) /,''),fps:gpu.fps,gd:gpu.d.split(' · ')[0],m2:L,tb:dtb,psu:psu.w+'W',
-  cap:'主板 '+bd.n+' · 机箱 '+cs.n+' · '+os.n,pr:{cpuP:fp(cpu),ramP:fp(ram),gpuP:fp(gpu),ssdP:dp?fmt(dp):'',psuP:fp(psu)}};
+ return {cpu:cpu.n,cd:cpu.c+' 核',cool:'散热：'+cool.n+(cool.p?' '+fmt(cool.p):''),c:cpu.c,tr:cpu.tr,gb:ram.gb,sl:ram.gb===128?['32GB','32GB','32GB','32GB']:SLOT2((ram.gb/2)+'GB'),gpu:gpu.n.replace(/^(MSI|PNY|Gigabyte) /,''),fps:gpu.fps,gd:gpu.d.split(' · ')[0],m2:L,tb:dtb,psu:psu.wl||psu.w+'W',
+  cap:'主板 '+bd.n+' · 机箱 '+cs.n+' · '+os.n+PER.map(get).filter(o=>o.p).map(o=>' · '+o.n).join(''),pr:{cpuP:fp(cpu),ramP:fp(ram),gpuP:(gpu.set?'四件套 ':'')+fp(gpu),ssdP:dp?fmt(dp):'',psuP:psu.set?'套装内':fp(psu)}};
 }
 function pic(x){
  $('cpuN').textContent=x.cpu;$('cpuD').textContent=x.cd;$('coolD').textContent=x.cool;
@@ -373,7 +408,13 @@ function res(x){
   }else W.push(['','这是 Best Buy 平台上的第三方卖家，退换货要先联系卖家。']);
   if(!n)W.push(['bad','只有自带的 2TB 硬盘：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。']);
  }else{
-  const gpu=get('gpu'),psu=get('psu'),cool=get('cool'),cs=get('case'),bd=get('board'),ram=get('ram');
+  const gpu=get('gpu'),psu=get('psu'),cool=get('cool'),cs=get('case'),bd=get('board'),ram=get('ram'),per=perSum();
+  if(gpu.set){
+   W.push(['bad','主板（带水冷）、显卡、电源、机箱是四件套，Canada Computers 只整套卖，现在写着卖完了，要先打电话问补不补货。换掉其中一样，另外几样也会换回单卖的。']);
+   W.push(['','电源的 3000W 要接 240V 的插座，普通 120V 插座只能出 1600W，带这套够用。']);
+  }
+  if(ram.ap)W.push(['bad','这套 20 周年内存加拿大、美国都没正式卖，价是 eBay 上的，买之前要看清卖家。']);
+  if(per)W.push(['','选的显示器、键盘、鼠标一共 '+fmt(per)+'，不算这些是 '+money(t-per,ap)+'。']);
   if(psu.w<gpu.w)W.push(['bad',gpu.n+' 要 '+gpu.w+'W 以上的电源，选的只有 '+psu.w+'W。']);
   if(cool.rad===420&&!cs.r420)W.push(['bad','420 水冷排放不进 '+cs.n+'：换 360 水冷，或者换能装 420 的机箱。']);
   if(bd.id==='apex'&&ram.gb===128)W.push(['bad','Apex 只有 2 个内存槽，插不了 4 条：换别的主板，或者换两条一套的内存。']);
@@ -381,8 +422,8 @@ function res(x){
   else if(x.tb<4)W.push(['bad','一共只有 '+x.tb+'TB：你现在这台已经用了约 1.4TB，旧电脑的东西要搬过来就再加一块。']);
   if(gpu.liq)W.push(['','水冷版显卡自带一个 360 水冷排，机箱要同时装下它和 CPU 的水冷，选的机箱都放得下，装的时候我帮你排位置。']);
   if(gpu.w>=1000)W.push(['','5090 的电源线要一插到底、别硬弯，插不紧会发热烧坏，装的时候我盯着。']);
-  if(gpu.ap)W.push(['','这张的价格来自比价网站 GPUPrix（12 月 25 日），Newegg 的页面没能打开核对，下单前要先看清是谁卖的。']);
-  if(gpu.w>=1000&&t>AWP)W.push(['','Dell 的 Alienware 整机同样是 9950X3D2 加 5090，'+fmt(AWP)+'，比这样配便宜 '+fmt(t-AWP)+'，缺点看方案 D。']);
+  if(gpu.ap)W.push(['','这张的价格来自比价网站 GPUPrix（12 月 26 日），Newegg 的页面没能打开核对，下单前要先看清是谁卖的。']);
+  if(gpu.w>=1000&&t-per>AWP)W.push(['','Dell 的 Alienware 整机同样是 9950X3D2 加 5090，'+fmt(AWP)+'，比这样配的主机便宜 '+fmt(t-per-AWP)+'，缺点看方案 D。']);
   if(bd.big)W.push(['','这块是加大板（E-ATX），买机箱前我核对放不放得下。']);
   if(ram.gb===128)W.push(['','4 条插满，速度要从 6000 降到 5600 左右。']);
   if(n>=3)W.push(['','插 3 块以上硬盘时，有的 M.2 位会跟别的插槽分带宽，装的时候我按主板说明书排位置。']);
@@ -404,7 +445,7 @@ function sync(){
  const x=spec();pic(x);res(x);
  try{localStorage.setItem('pcrog2',JSON.stringify(st))}catch(e){}
 }
-function choose(el){if(!el||el.classList.contains('dis'))return;st.s[el.dataset.r]=el.dataset.id;sync()}
+function choose(el){if(!el||el.classList.contains('dis'))return;st.s[el.dataset.r]=el.dataset.id;link(el.dataset.r,el.dataset.id);sync()}
 function step(el,d){const r=el.dataset.r,id=el.dataset.id,q=Object.assign({},st.s[r]),o=D[r].o.find(x=>x.id===id);if(d>0&&(cnt(q)>=capOf(r)||(q[id]||0)>=(o.max||9)))return;q[id]=Math.max(0,(q[id]||0)+d);st.s[r]=q;sync()}
 function setMode(m){if(st.m===m)return;st.m=m;fix();buildRows();sync()}
 $('cfg').addEventListener('click',e=>{
@@ -420,10 +461,10 @@ $('pre').addEventListener('click',e=>{const b=e.target.closest('.pc');if(!b)retu
 $('mDiy').addEventListener('click',()=>setMode('diy'));
 $('mPb').addEventListener('click',()=>setMode('pb'));
 function listText(){
- const pb=st.m==='pb',out=['新电脑清单（2026-12-25 查的价，加元，税前）',pb?'方式：买整机':'方式：自己配零件'];
+ const pb=st.m==='pb',out=['新电脑清单（2026-12-26 查的价，加元，税前）',pb?'方式：买整机':'方式：自己配零件'];
  for(const r of ROWS[st.m]){const R=D[r];
   if(R.multi){const q=st.s[r]||{};for(const o of R.o){const k=q[o.id]||0;if(k)out.push(R.h+'：'+o.n+(o.d?'，'+o.d:'')+'  '+(k>1?k+' 块 × '+fmt(o.p)+' = '+fmt(o.p*k):fmt(o.p))+(o.u?'  '+o.u:''))}continue}
-  const o=get(r);if(!o.p||o.dis)continue;out.push(R.h+'：'+o.n+(o.d?'，'+o.d:'')+'  '+fp(o)+(o.u?'  '+o.u:''))}
+  const o=get(r);if(o.dis||(!o.p&&!o.set))continue;out.push(R.h+'：'+o.n+(o.d?'，'+o.d:'')+'  '+(o.pt||fp(o)+(o.pu?'（'+o.pu+'）':''))+(o.u?'  '+o.u:''))}
  const {t,ap}=totals(st.m,st.s);
  out.push('合计 '+money(t,ap)+'，含 13% 税约 '+fmt(t*1.13));
  return out.join('\n');
